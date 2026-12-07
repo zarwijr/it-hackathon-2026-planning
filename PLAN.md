@@ -52,7 +52,7 @@ Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh y�
 - Đề nói 1000 file train, mỗi bộ 8–40 mảnh, đa giác 52–75 đỉnh. README dataset ghi 9–40 mảnh và 4–96 đỉnh; file mẫu cũng có đa giác 4–5 đỉnh. Tập train không thay thế các giới hạn tổng quát của đề.
 - Website đã kiểm tra giao diện nhưng chưa kiểm tra leaderboard/backend hoặc runtime thực tế. Cần hướng dẫn môi trường, ngôn ngữ/chương trình vào-ra, memory/runtime và cách đo 2 phút/test.
 
-## Backlog chưa gán người
+## Backlog GitHub (ID công việc, không phải mã vai trò)
 
 | ID | Việc | Deliverable/tiêu chí hoàn tất |
 |---|---|---|
@@ -60,7 +60,9 @@ Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh y�
 | #2 | Nghiên cứu thuật toán và benchmark | Bảng so sánh hướng baseline/heuristic, giả định và rủi ro; kế hoạch tập dev/holdout, seed, chỉ số WA/số bộ/thời gian/tính hợp lệ. Nghiên cứu trước; chờ làm rõ quy tắc code trước khi tạo solver. |
 | #3 | Chuẩn bị chung kết và demo | Checklist repo mới, commit/tag, khai báo AI/thư viện, README, slide, video, demo và thuyết trình; xác nhận runtime và giờ khóa. |
 | #4 | Đầu vào, hình học, checker | Bảng schema JSON; quy tắc rigid transform, biên, khoảng cách, set đủ mảnh, epsilon; ca biên và quy trình kiểm tra vector trước xuất. |
-| #5 | Làm rõ với BTC | Câu trả lời có nguồn/ngày về giờ thi, chấm WA so với thang 100, 10 so với [30] đội, mã chuẩn bị trước, hồ sơ/CCCD-ngân hàng, sai## Rà soát độ cân bằng và vai trò đề xuất (07/12/2026)
+| #5 | Làm rõ với BTC | Câu trả lời có nguồn/ngày về giờ thi, chấm WA so với thang 100, 10 so với [30] đội, mã chuẩn bị trước, hồ sơ cá nhân cần thiết, sai khác dataset/đề, runtime/toolchain, leaderboard/checker. |
+
+## Rà soát độ cân bằng và vai trò đề xuất (07/12/2026)
 
 ### Nhận định về cách chia ban đầu
 
@@ -75,9 +77,11 @@ Vì thế, chia chuyên nghiệp theo **đầu ra, chủ sở hữu, người re
 
 ### Nguyện vọng nhóm đã nhận (tạm thời)
 
-- Ánh Dương xin mảng #4, nêu có nền tảng dữ liệu.
-- Ngọc Huyền nhận mảng #2.
-- Thanh Trúc nhận mảng #3.
+Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh sách vai trò được hỏi, **không phải** số GitHub Issue:
+
+- Ánh Dương xin vai trò số 4 (**R4 — dữ liệu và thiết kế thực nghiệm**), nêu có nền tảng dữ liệu.
+- Ngọc Huyền xin vai trò số 2 (**R2 — hình học và xác thực**).
+- Thanh Trúc xin vai trò số 3 (**R3 — thuật toán xếp**).
 - Đã hỏi Nhật Trinh chọn #1 hoặc #5 và xin lịch tham gia; đang chờ trả lời.
 - Chưa có lịch sẵn sàng và lựa chọn thứ hai của ba bạn đã chọn. Chưa chốt chủ sở hữu #1 và #5.
 
@@ -90,6 +94,18 @@ Vì thế, chia chuyên nghiệp theo **đầu ra, chủ sở hữu, người re
 | **R3. Thuật toán xếp** | Thanh Trúc — nguyện vọng tạm thời | Nghiên cứu cách tăng số bộ mà vẫn luôn giữ nghiệm hợp lệ; so sánh baseline và các hướng cải tiến; ước lượng ngân sách 2 phút/test. | Bản thiết kế/pseudocode, giả định và rủi ro, thứ tự thử nghiệm, fallback hợp lệ và tiêu chí dừng; không tuyên bố phương án thắng trước benchmark. Chưa tạo solver trước khi BTC làm rõ code chuẩn bị. | Ngọc Huyền review hình học; Ánh Dương giúp xây chỉ số và so sánh thực nghiệm. |
 | **R4. Dữ liệu và thiết kế thực nghiệm** | Ánh Dương — nguyện vọng tạm thời | Thống kê 1000 input công khai; đối chiếu sai khác README/đề; thiết kế tập phát triển/đánh giá và phép đo. | Báo cáo thống kê có phiên bản/danh sách file và quy trình tái lập; benchmark protocol ghi validity, số bộ n, WA, runtime, seed/cấu hình; không nhận diện hay hardcode theo test. Chờ làm rõ trước khi viết harness có thể thuộc sản phẩm. | Làm với Thanh Trúc về metric/so sánh; gửi ca đại diện cho Ngọc Huyền. |
 | **R5. Tích hợp, phát hành và điều phối demo** | Chờ Nhật Trinh phản hồi | Chốt giao diện giữa module, quy trình repo/commit/tag, README/chạy thử và chuẩn bị diễn tập nộp bài. Vai trò này ráp nội dung, không sở hữu mọi code hay toàn bộ slide/video. | Interface map; checklist build/run/output, repo/commit/tag và khai báo AI/giấy phép; khung README; run-of-show cho demo/pitch. Mỗi chủ sở hữu kỹ thuật cung cấp bằng chứng và phần demo của mình; R5 chỉ tích hợp, kiểm tra và điều phối. | Nhận artifact của cả bốn vai trò; có một kỹ thuật viên khác review quy trình phát hành. |
+
+### Liên kết mã vai trò với GitHub Issues
+
+**R1–R5 là mã vai trò; Issue #1–#5 là mã công việc trên GitHub.** Hai hệ mã độc lập nhau. Người nhận vai trò chịu trách nhiệm chính cho các đầu ra ở cột giữa; vai trò hỗ trợ đóng góp phần liên quan. Các Issue vẫn chưa được gán chính thức.
+
+| Vai trò | Issue phụ trách chính | Ranh giới trách nhiệm |
+|---|---|---|
+| R1 — Điều phối hồ sơ | [#1 proposal](https://github.com/zarwijr/it-hackathon-2026-planning/issues/1), [#5 làm rõ BTC](https://github.com/zarwijr/it-hackathon-2026-planning/issues/5) | R1 điều phối và biên tập; chuyên môn cung cấp nội dung, Codex theo dõi backlog. |
+| R2 — Hình học/xác thực | [#4 đầu vào/checker](https://github.com/zarwijr/it-hackathon-2026-planning/issues/4) | R2 xác định và rà tính hợp lệ hình học; R4 cung cấp mẫu dữ liệu đại diện. |
+| R3 — Thuật toán | Phần thuật toán của [#2 nghiên cứu/benchmark](https://github.com/zarwijr/it-hackathon-2026-planning/issues/2) | R3 thiết kế phương pháp và fallback; R4 sở hữu protocol đo lường trong cùng Issue. |
+| R4 — Dữ liệu/thực nghiệm | Phần benchmark của [#2 nghiên cứu/benchmark](https://github.com/zarwijr/it-hackathon-2026-planning/issues/2) | R4 sở hữu thống kê, tập đánh giá và metric; không quyết định thay R3 hướng solver. |
+| R5 — Tích hợp/demo | [#3 chung kết/nộp bài/demo](https://github.com/zarwijr/it-hackathon-2026-planning/issues/3) | R5 điều phối interface/release; mỗi người tự cung cấp bằng chứng và nội dung chuyên môn của mình. |
 
 ### Cách cân tải theo giai đoạn
 
