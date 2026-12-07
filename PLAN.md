@@ -1,6 +1,6 @@
 # IT Hackathon 2026 — kế hoạch điều phối
 
-Cập nhật: 06/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh yêu cầu; chưa gán vai trò, chưa viết solver dự thi**. Repository này dùng riêng để nghiên cứu và điều phối, không phải repository nộp chung kết.
+Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh yêu cầu; đã có 3 nguyện vọng vai trò sơ bộ, chưa chốt phân công; chưa viết solver dự thi**. Repository này dùng riêng để nghiên cứu và điều phối, không phải repository nộp chung kết.
 
 ## Mục tiêu đội
 
@@ -60,11 +60,45 @@ Cập nhật: 06/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh y�
 | #2 | Nghiên cứu thuật toán và benchmark | Bảng so sánh hướng baseline/heuristic, giả định và rủi ro; kế hoạch tập dev/holdout, seed, chỉ số WA/số bộ/thời gian/tính hợp lệ. Nghiên cứu trước; chờ làm rõ quy tắc code trước khi tạo solver. |
 | #3 | Chuẩn bị chung kết và demo | Checklist repo mới, commit/tag, khai báo AI/thư viện, README, slide, video, demo và thuyết trình; xác nhận runtime và giờ khóa. |
 | #4 | Đầu vào, hình học, checker | Bảng schema JSON; quy tắc rigid transform, biên, khoảng cách, set đủ mảnh, epsilon; ca biên và quy trình kiểm tra vector trước xuất. |
-| #5 | Làm rõ với BTC | Câu trả lời có nguồn/ngày về giờ thi, chấm WA so với thang 100, 10 so với [30] đội, mã chuẩn bị trước, hồ sơ/CCCD-ngân hàng, sai khác dataset, môi trường checker. |
+| #5 | Làm rõ với BTC | Câu trả lời có nguồn/ngày về giờ thi, chấm WA so với thang 100, 10 so với [30] đội, mã chuẩn bị trước, hồ sơ/CCCD-ngân hàng, sai## Rà soát độ cân bằng và vai trò đề xuất (07/12/2026)
 
-## Chia vai sau khi nhóm phản hồi
+### Nhận định về cách chia ban đầu
 
-Chưa gán người. Sau khi nhận nguyện vọng và thời gian của cả 5 thành viên, phân một người chính và một người phối hợp cho từng mảng: (a) hồ sơ/proposal; (b) hình học/validator; (c) thuật toán xếp; (d) dữ liệu/benchmark; (e) tích hợp, tuân thủ AI, demo/trình bày. Một người có thể kiêm nhiệm nếu nhóm đồng thuận.
+Năm mảng ban đầu bao phủ đủ việc, nhưng **chưa cân nếu mỗi người nhận nguyên một mảng**:
+
+- #1 hồ sơ/proposal chủ yếu dồn trước 20/12 và nhẹ hơn các mảng kỹ thuật nếu một người phải tự viết hết.
+- #2 hình học/validator và #3 solver là hai phần rủi ro kỹ thuật lớn; chúng phụ thuộc nhau nhưng hiện chưa có cặp review.
+- #4 dữ liệu/benchmark có thể chồng lấn với #2 và #3 nếu không chốt ranh giới giữa dữ liệu, kiểm tra tính hợp lệ và đo chất lượng.
+- #5 đang gộp tích hợp, tuân thủ, README, demo, slide và thuyết trình; nếu giao toàn bộ cho một người, tải sẽ dồn vào cuối cuộc thi.
+
+Vì thế, chia chuyên nghiệp theo **đầu ra, chủ sở hữu, người review và mốc thời gian**, không theo số lượng mục. Tải được tính theo từng giai đoạn và cần hiệu chỉnh sau khi biết lịch của mỗi người.
+
+### Nguyện vọng nhóm đã nhận (tạm thời)
+
+- Ánh Dương xin mảng #4, nêu có nền tảng dữ liệu.
+- Ngọc Huyền nhận mảng #2.
+- Thanh Trúc nhận mảng #3.
+- Đã hỏi Nhật Trinh chọn #1 hoặc #5 và xin lịch tham gia; đang chờ trả lời.
+- Chưa có lịch sẵn sàng và lựa chọn thứ hai của ba bạn đã chọn. Chưa chốt chủ sở hữu #1 và #5.
+
+### Mô tả vai trò theo trách nhiệm và đầu ra
+
+| Vai trò | Người phụ trách | Trách nhiệm chính | Đầu ra và điều kiện hoàn tất | Phối hợp/review |
+|---|---|---|---|---|
+| **R1. Nhóm trưởng/điều phối hồ sơ** | Chờ nhóm trưởng xác nhận | Theo dõi hạn và câu hỏi BTC; giữ bảng yêu cầu/ quyết định; điều phối proposal, tên đề tài, hồ sơ; ghép nội dung từ các chuyên môn. | Clarification register có nguồn/trạng thái; proposal đủ B1, B2, B4, B5, B6; B3 chỉ khi có kết quả thật; checklist hồ sơ và hạn. Người này biên tập, không phải tự viết toàn bộ nội dung. | Mỗi vai trò chuyên môn cung cấp một phần nội dung và nguồn; điều phối viên/Codex cập nhật backlog. |
+| **R2. Hình học và xác thực** | Ngọc Huyền — nguyện vọng tạm thời | Chốt hợp đồng JSON và các bất biến hình học: xoay+tịnh tiến không lật, biên vải, khe 1 mm, đủ quantity theo set, epsilon; phân loại ca biên. | Bảng schema + geometry checklist; ma trận ca đa giác/tròn, lõm/lồng nhau, chạm biên, khe dưới/đúng/trên 1 mm; quy trình xác nhận output. Chỉ viết mã sản phẩm sau khi quy định được làm rõ. | Thanh Trúc review khả năng dùng với solver; Dương cung cấp hình dạng/ca đại diện. |
+| **R3. Thuật toán xếp** | Thanh Trúc — nguyện vọng tạm thời | Nghiên cứu cách tăng số bộ mà vẫn luôn giữ nghiệm hợp lệ; so sánh baseline và các hướng cải tiến; ước lượng ngân sách 2 phút/test. | Bản thiết kế/pseudocode, giả định và rủi ro, thứ tự thử nghiệm, fallback hợp lệ và tiêu chí dừng; không tuyên bố phương án thắng trước benchmark. Chưa tạo solver trước khi BTC làm rõ code chuẩn bị. | Ngọc Huyền review hình học; Ánh Dương giúp xây chỉ số và so sánh thực nghiệm. |
+| **R4. Dữ liệu và thiết kế thực nghiệm** | Ánh Dương — nguyện vọng tạm thời | Thống kê 1000 input công khai; đối chiếu sai khác README/đề; thiết kế tập phát triển/đánh giá và phép đo. | Báo cáo thống kê có phiên bản/danh sách file và quy trình tái lập; benchmark protocol ghi validity, số bộ n, WA, runtime, seed/cấu hình; không nhận diện hay hardcode theo test. Chờ làm rõ trước khi viết harness có thể thuộc sản phẩm. | Làm với Thanh Trúc về metric/so sánh; gửi ca đại diện cho Ngọc Huyền. |
+| **R5. Tích hợp, phát hành và điều phối demo** | Chờ Nhật Trinh phản hồi | Chốt giao diện giữa module, quy trình repo/commit/tag, README/chạy thử và chuẩn bị diễn tập nộp bài. Vai trò này ráp nội dung, không sở hữu mọi code hay toàn bộ slide/video. | Interface map; checklist build/run/output, repo/commit/tag và khai báo AI/giấy phép; khung README; run-of-show cho demo/pitch. Mỗi chủ sở hữu kỹ thuật cung cấp bằng chứng và phần demo của mình; R5 chỉ tích hợp, kiểm tra và điều phối. | Nhận artifact của cả bốn vai trò; có một kỹ thuật viên khác review quy trình phát hành. |
+
+### Cách cân tải theo giai đoạn
+
+- **Đến hạn đăng ký 20/12:** R1 điều phối và ghép proposal; R2/R3/R4 mỗi người cung cấp nội dung chuyên môn ngắn có nguồn. R5 có thể chuẩn bị giao diện, cấu trúc tài liệu và checklist, chưa cần ôm phần demo hoàn chỉnh.
+- **Trong hackathon:** R2 và R3 là hai mảng kỹ thuật nặng nhất; R4 đo kết quả và phản hồi cho R3; R5 điều phối tích hợp/phát hành; R1 theo dõi quyết định, tuân thủ và trình bày. Không để R5 phải viết thay slide của các vai trò khác.
+- **Review chéo:** R2 ↔ R3; R3 ↔ R4; R5 nhận checklist từ tất cả; proposal và bài thuyết trình có đóng góp từ từng người.
+- **Chưa thể kết luận số giờ của mỗi người đã bằng nhau** vì nhóm chưa gửi lịch rảnh, lựa chọn thứ hai và mức độ sẵn sàng ngày thi. Khi có phản hồi, chia lại phần việc theo tải thực tế; không ép cân bằng bằng cách đếm số issue.
+- Trạng thái hiện tại là nguyện vọng tạm thời, không phải phân công cuối cùng. Chưa tạo solver hoặc benchmark code trong giai đoạn chờ BTC làm rõ quy định.
+
 
 ## Nguyên tắc
 
