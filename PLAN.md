@@ -68,10 +68,10 @@ Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh y�
 
 Năm mảng ban đầu bao phủ đủ việc, nhưng **chưa cân nếu mỗi người nhận nguyên một mảng**:
 
-- #1 hồ sơ/proposal chủ yếu dồn trước 20/12 và nhẹ hơn các mảng kỹ thuật nếu một người phải tự viết hết.
-- #2 hình học/validator và #3 solver là hai phần rủi ro kỹ thuật lớn; chúng phụ thuộc nhau nhưng hiện chưa có cặp review.
-- #4 dữ liệu/benchmark có thể chồng lấn với #2 và #3 nếu không chốt ranh giới giữa dữ liệu, kiểm tra tính hợp lệ và đo chất lượng.
-- #5 đang gộp tích hợp, tuân thủ, README, demo, slide và thuyết trình; nếu giao toàn bộ cho một người, tải sẽ dồn vào cuối cuộc thi.
+- **R1 — hồ sơ/điều phối** nặng hơn trước 20/12; tránh để một người tự viết hết bằng cách yêu cầu các vai trò chuyên môn cung cấp nội dung ngắn có nguồn.
+- **R2 — hình học/xác thực** và **R3 — thuật toán xếp** là hai phần rủi ro kỹ thuật lớn, phụ thuộc nhau; cần giao diện rõ và review chéo.
+- **R4 — dữ liệu/thực nghiệm** có thể chồng lấn với R2/R3 nếu không tách rõ dữ liệu đại diện, tính hợp lệ và phép đo hiệu năng.
+- **R5 — tích hợp/demo** dễ bị dồn việc cuối nếu ôm tuân thủ, README, demo, slide và thuyết trình; mỗi người phải tự cung cấp phần chuyên môn của mình.
 
 Vì thế, chia chuyên nghiệp theo **đầu ra, chủ sở hữu, người review và mốc thời gian**, không theo số lượng mục. Tải được tính theo từng giai đoạn và cần hiệu chỉnh sau khi biết lịch của mỗi người.
 
@@ -82,14 +82,14 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 - Ánh Dương xin vai trò số 4 (**R4 — dữ liệu và thiết kế thực nghiệm**), nêu có nền tảng dữ liệu.
 - Ngọc Huyền xin vai trò số 2 (**R2 — hình học và xác thực**).
 - Thanh Trúc xin vai trò số 3 (**R3 — thuật toán xếp**).
-- Đã hỏi Nhật Trinh chọn #1 hoặc #5 và xin lịch tham gia; đang chờ trả lời.
-- Chưa có lịch sẵn sàng và lựa chọn thứ hai của ba bạn đã chọn. Chưa chốt chủ sở hữu #1 và #5.
+- Đã hỏi Nhật Trinh chọn **R1 hoặc R5** và xin lịch tham gia; đang chờ trả lời.
+- Chưa có lịch sẵn sàng và lựa chọn thứ hai của ba bạn đã chọn. Chưa chốt chủ sở hữu **R1 và R5**.
 
 ### Mô tả vai trò theo trách nhiệm và đầu ra
 
 | Vai trò | Người phụ trách | Trách nhiệm chính | Đầu ra và điều kiện hoàn tất | Phối hợp/review |
 |---|---|---|---|---|
-| **R1. Nhóm trưởng/điều phối hồ sơ** | Chờ nhóm trưởng xác nhận | Theo dõi hạn và câu hỏi BTC; giữ bảng yêu cầu/ quyết định; điều phối proposal, tên đề tài, hồ sơ; ghép nội dung từ các chuyên môn. | Clarification register có nguồn/trạng thái; proposal đủ B1, B2, B4, B5, B6; B3 chỉ khi có kết quả thật; checklist hồ sơ và hạn. Người này biên tập, không phải tự viết toàn bộ nội dung. | Mỗi vai trò chuyên môn cung cấp một phần nội dung và nguồn; điều phối viên/Codex cập nhật backlog. |
+| **R1. Nhóm trưởng/điều phối hồ sơ** | Chờ nhóm trưởng xác nhận | Theo dõi hạn và câu hỏi BTC; giữ bảng yêu cầu/quyết định; điều phối proposal, tên đề tài, hồ sơ; theo dõi bàn giao và tiến độ trong cả ngày thi; ghép nội dung từ các chuyên môn. | Clarification register có nguồn/trạng thái; proposal đủ B1, B2, B4, B5, B6; B3 chỉ khi có kết quả thật; checklist hồ sơ và hạn. Người này biên tập, không phải tự viết toàn bộ nội dung. | Mỗi vai trò chuyên môn cung cấp một phần nội dung và nguồn; điều phối viên/Codex cập nhật backlog. |
 | **R2. Hình học và xác thực** | Ngọc Huyền — nguyện vọng tạm thời | Chốt hợp đồng JSON và các bất biến hình học: xoay+tịnh tiến không lật, biên vải, khe 1 mm, đủ quantity theo set, epsilon; phân loại ca biên. | Bảng schema + geometry checklist; ma trận ca đa giác/tròn, lõm/lồng nhau, chạm biên, khe dưới/đúng/trên 1 mm; quy trình xác nhận output. Chỉ viết mã sản phẩm sau khi quy định được làm rõ. | Thanh Trúc review khả năng dùng với solver; Dương cung cấp hình dạng/ca đại diện. |
 | **R3. Thuật toán xếp** | Thanh Trúc — nguyện vọng tạm thời | Nghiên cứu cách tăng số bộ mà vẫn luôn giữ nghiệm hợp lệ; so sánh baseline và các hướng cải tiến; ước lượng ngân sách 2 phút/test. | Bản thiết kế/pseudocode, giả định và rủi ro, thứ tự thử nghiệm, fallback hợp lệ và tiêu chí dừng; không tuyên bố phương án thắng trước benchmark. Chưa tạo solver trước khi BTC làm rõ code chuẩn bị. | Ngọc Huyền review hình học; Ánh Dương giúp xây chỉ số và so sánh thực nghiệm. |
 | **R4. Dữ liệu và thiết kế thực nghiệm** | Ánh Dương — nguyện vọng tạm thời | Thống kê 1000 input công khai; đối chiếu sai khác README/đề; thiết kế tập phát triển/đánh giá và phép đo. | Báo cáo thống kê có phiên bản/danh sách file và quy trình tái lập; benchmark protocol ghi validity, số bộ n, WA, runtime, seed/cấu hình; không nhận diện hay hardcode theo test. Chờ làm rõ trước khi viết harness có thể thuộc sản phẩm. | Làm với Thanh Trúc về metric/so sánh; gửi ca đại diện cho Ngọc Huyền. |
@@ -120,6 +120,8 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 | R5 — tích hợp/demo | Thấp | Trung bình | Cao, dồn cuối | Dễ bị “dồn việc cuối”; mỗi người tự cung cấp README/slide/bằng chứng phần mình, R5 ráp theo checklist và timebox. |
 
 **Kết luận về độ đều:** thiết kế hiện tại chia rõ trách nhiệm, nhưng chưa chứng minh mỗi người sẽ làm số giờ ngang nhau. R1 nặng trước hạn; R2/R3/R4 nặng về kỹ thuật trong ngày thi; R5 có đỉnh tích hợp cuối. Cân bằng bằng cách san phần viết proposal và demo cho cả đội, có đầu ra/giờ chốt theo từng giai đoạn, rồi hỏi lại lịch và lựa chọn thứ hai trước khi chốt. Nếu một người ít thời gian, tách một deliverable nhỏ cho reviewer/hỗ trợ thay vì dồn cả vai trò cho họ.
+
+**Phân rã Issue #2:** giữ một Issue GitHub nhưng có hai deliverable độc lập để nghiệm thu — (1) hướng thuật toán, fallback và pseudocode do R3 phụ trách; (2) benchmark protocol/metric/reproducibility do R4 phụ trách. Khi gán người, ghi rõ mỗi phần trong checklist để không có hai người cùng tưởng người kia chịu trách nhiệm.
 
 ### Cách cân tải theo giai đoạn
 
