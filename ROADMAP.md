@@ -70,7 +70,7 @@ Các ước lượng dưới đây là **giờ công dự kiến đến 19/12**,
 | Huy / R1 | 4–6h | Ghép và biên tập; chủ mảng tự viết ý chuyên môn và nguồn. |
 | Huyền / R2 | 4–6h | Geometry contract v0 + ma trận ca; hỗ trợ Trúc một phiên review ngắn theo nguyện vọng phụ. |
 | Trúc / R3 | 4–6h | Nghiên cứu/pseudocode theo lát nhỏ; không cần khảo sát mọi thuật toán. |
-| Dương / R4 | 4–6h dự kiến, **rủi ro vượt mức** | Thử thống kê 100 file đầu trước 09/12 để ước lượng; nếu toàn bộ 1000 file vượt tải hoặc Dương thiếu giờ, giữ ownership ở Dương nhưng nhờ Huy/Trúc hỗ trợ một phần sau khi thống nhất. |
+| Dương / R4 | 4–6h dự kiến, **rủi ro vượt mức** | Thử workload trên 100 file lấy rải đều trong dataset trước 09/12, ghi riêng thời gian chuẩn bị phương pháp, xử lý và review. Pilot chỉ dùng để ước lượng tải, không nhân tuyến tính để suy ra thời gian cho cả 1000 file; nếu báo cáo vượt khung hoặc Dương thiếu giờ, thống nhất helper nhưng Dương giữ ownership. |
 | Trinh / R5 | 4–6h | Chốt interface/demo checklist; mỗi chủ mảng tự cung cấp bằng chứng/slide chuyên môn. |
 
 Đây chưa chứng minh tải thực tế ngang nhau. Chỉ có lịch ban đầu của Huyền, Trúc và Trinh; Dương còn xác nhận, lịch Huy chưa được ước lượng. Sau phản hồi, cập nhật giờ dự kiến và giảm phạm vi deliverable nếu vượt khung, không lặng lẽ chuyển trách nhiệm.
@@ -79,7 +79,7 @@ Các ước lượng dưới đây là **giờ công dự kiến đến 19/12**,
 
 **Cổng nghiệm thu trước khi khóa phân vai:**
 - 08/12 20:00: mỗi người phản hồi role, giờ có thể làm, xung đột lịch và blocker; chỉ sau đó mới giữ deadline 11/12 của R4.
-- 09/12: R2 giao geometry/JSON v0 và mở câu hỏi; R4 báo tiến độ thử trên 100 file đầu (nếu dùng cách thống kê nào bị xem là viết code sản phẩm, không tái sử dụng vào sản phẩm trước khi BTC làm rõ).
+- 09/12: R2 giao geometry/JSON v0 và mở câu hỏi; R4 báo tiến độ thử workload trên 100 file lấy rải trong dataset; tách thời gian thiết lập, xử lý, review và không ngoại suy tuyến tính sang 1000 file. Nếu dùng script, không đưa/tái sử dụng trong sản phẩm dự thi trước khi BTC làm rõ.
 - 12/12: R5 có sơ đồ luồng input→placement→validation→output; R2/R3 xác nhận interface khả thi; chọn người review checklist phát hành (đề xuất R2, cần xác nhận).
 - 14/12: review chéo có comment cụ thể hoặc nêu “không còn blocker”; mọi thay đổi contract được đưa vào decision log.
 - 18/12: sign-off bởi từng thành viên; 19/12 Huy nộp hồ sơ chính thức theo hạn nội bộ.
