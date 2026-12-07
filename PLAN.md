@@ -30,7 +30,7 @@ Kế hoạch có ngày giờ, đầu ra từng người, runbook ngày thi và m
 - Đăng ký trực tuyến theo thông báo trên fanpage; thời gian ghi trong thể lệ là 03–20/12/2026. Chưa có giờ đóng đăng ký được xác nhận.
 - Hồ sơ cần tên đội, tên trưởng nhóm, thông tin sinh viên theo Điều 7 và proposal.
 - Proposal mẫu yêu cầu: tổng quan nghiên cứu (B1), ý tưởng/tính cấp thiết/tính mới (B2), kết quả sơ khởi nếu có (B3, tùy chọn), tài liệu đã trích dẫn (B4), mục tiêu và nội dung/phương pháp nghiên cứu (B5), sản phẩm dự kiến (B6).
-- Mẫu S1 có trường ngày sinh, giới tính, CCCD, thông tin ngân hàng và địa chỉ; Điều 7 chỉ nêu thông tin sinh viên/liên hệ, còn Điều 18 nói định danh và tài khoản ngân hàng chỉ thu của người đạt giải để chi trả/thuế. **Không thu thập hoặc đưa trường nhạy cảm vào GitHub/Zalo; hỏi BTC trường nào thật sự bắt buộc trước khi nộp.**
+- Mẫu S1 bản kiểm tra ngày 07/12 có các trường ngày sinh, giới tính và địa chỉ; không thấy trường CCCD hoặc tài khoản ngân hàng. Điều 7 và Điều 25 nêu dữ liệu phục vụ tổ chức cuộc thi; Điều 18 quy định số định danh/tài khoản ngân hàng chỉ thu từ người đạt giải. Đã hỏi BTC các trường bổ sung nào bắt buộc cùng mục đích và thời hạn lưu trữ; đang chờ trả lời. Không đưa dữ liệu thành viên lên GitHub/Zalo.
 
 ### Bài toán
 
@@ -63,6 +63,12 @@ Kế hoạch có ngày giờ, đầu ra từng người, runbook ngày thi và m
 | #3 | Chuẩn bị chung kết và demo | Checklist repo mới, commit/tag, khai báo AI/thư viện, README, slide, video, demo và thuyết trình; xác nhận runtime và giờ khóa. |
 | #4 | Đầu vào, hình học, checker | Bảng schema JSON; quy tắc rigid transform, biên, khoảng cách, set đủ mảnh, epsilon; ca biên và quy trình kiểm tra vector trước xuất. |
 | #5 | Làm rõ với BTC | Câu trả lời có nguồn/ngày về giờ thi, chấm WA so với thang 100, 10 so với [30] đội, mã chuẩn bị trước, hồ sơ cá nhân cần thiết, sai khác dataset/đề, runtime/toolchain, leaderboard/checker. |
+
+## Trạng thái hỏi BTC (07/12/2026, giờ Việt Nam)
+
+Huy (R1) đã gửi email lúc 18:53 tới địa chỉ BTC ghi trong Điều 2 và Điều 36 của Thể lệ: [mở email](https://mail.google.com/mail/u/?authuser=huyle03pk%40gmail.com#all/1a2505a69286d4f3). Trạng thái: **đang chờ phản hồi bằng văn bản**.
+
+Email hỏi 8 điểm: giờ đóng đăng ký; mốc 24/26 giờ, khóa code/tag và hạn nộp; quy tắc mã/công cụ chuẩn bị trước; cách kết hợp leaderboard WA/runtime với thang 100 điểm; sơ loại tối đa [30] so với 10 đội chung kết; các trường ngày sinh/giới tính/địa chỉ ở Mẫu S1; môi trường/chấm 2 phút/checker; phiên bản đề và giới hạn tập test ẩn. Không gửi dữ liệu cá nhân thành viên.
 
 ## Rà soát độ cân bằng và vai trò đề xuất (07/12/2026)
 
@@ -101,7 +107,7 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 
 - Thể lệ, Điều 12.2: mỗi đội trình bày tối đa 5 phút và trả lời Q&A tối đa 3 phút; không ghi rằng mọi thành viên đều phải nói hoặc quy định cách chia lượt.
 - Tiêu chí Điều 15 dành 10 điểm cho “Thuyết trình & phản biện”, gồm trình bày rõ, trả lời câu hỏi và phân công trong đội.
-- Phương án đề xuất cho đội: chọn một người trình bày chính, thêm người phụ trách demo/kỹ thuật nếu cần; mọi thành viên chuẩn bị câu trả lời cho phần mình. Đây là cách tổ chức nội bộ, không phải yêu cầu bắt buộc của BTC. Chưa liên hệ BTC để xác nhận có hướng dẫn bổ sung hay không.
+- Phương án nội bộ: chọn một người trình bày chính, thêm người phụ trách demo/kỹ thuật nếu cần; mọi thành viên chuẩn bị câu trả lời cho phần mình. Thể lệ hiện không yêu cầu mọi thành viên phải nói; rà lại nếu BTC có hướng dẫn bổ sung.
 
 ### Liên kết mã vai trò với GitHub Issues
 
