@@ -42,7 +42,7 @@ Các giờ dưới đây là mốc nhóm đề xuất, không phải hạn của
 | Ngày/giờ | Người chịu trách nhiệm | Đầu ra cụ thể / tiêu chí xong |
 |---|---|---|
 | **07/12, 20:30** | Huy + Codex | Công bố roadmap bản 0.1, danh sách vấn đề còn mở, đề nghị thành viên báo xung đột lịch; xác nhận Huy là R1. |
-| **08/12, 20:00** | Mỗi thành viên; Huy tổng hợp | Mỗi người gửi: lịch có thể làm, xác nhận/điều chỉnh vai trò, 1 đầu ra có thể nhận, 1 rủi ro/blocker. Dương bổ sung giờ rảnh và nguyện vọng thứ hai. Huy chốt câu hỏi ưu tiên gửi BTC (chưa gửi cho tới khi Huy duyệt nội dung gửi). |
+| **08/12, 20:00** | Mỗi thành viên; Huy tổng hợp | Mỗi người gửi: lịch có thể làm, xác nhận/điều chỉnh vai trò, 1 đầu ra có thể nhận, 1 rủi ro/blocker. Dương bổ sung giờ rảnh và nguyện vọng thứ hai. Huy tổng hợp phản hồi nhóm; câu hỏi BTC đã gửi ngày 07/12, cập nhật khi có trả lời. |
 | **09/12, 20:00** | Huyền (R2), Dương review | Bảng JSON + checklist hình học v0, ít nhất các nhóm ca: đa giác lồi/lõm, tròn, xoay/tịnh tiến, biên, khe dưới/đúng/trên 1 mm, quantity thiếu/dư; đánh dấu điều chưa rõ. |
 | **10/12, 20:00** | Trúc (R3), Huyền reviewer | Sơ đồ/pseudocode 1 baseline an toàn + tối đa 2 hướng cải tiến để benchmark; ghi chi phí, giả định, rủi ro và fallback. Các ý như grid/tile, NFP/BLF, metaheuristic chỉ là giả thuyết nghiên cứu cho tới khi đo. |
 | **11/12, 20:00** | Dương (R4), Trúc/Huyền góp ca | Báo cáo thống kê toàn bộ 1000 file công khai, version/SHA và cách chạy lại; chỉ rõ sai khác README/đề; protocol benchmark v0. Không hardcode/học thuộc test. |
@@ -116,16 +116,20 @@ Mạch kể: **bài toán xếp nhiều bộ rập dưới ràng buộc hình h�
 
 Phân lượt là phương án nội bộ, không phải yêu cầu BTC mọi thành viên đều phải nói. Điều 12.2 giới hạn pitch 5 phút và Q&A 3 phút; Điều 15 chấm cả sự rõ ràng, trả lời và phân công. Chuẩn bị người phát biểu chính, người demo và người trả lời từng miền; nếu ban giám khảo yêu cầu ai cũng nói thì đổi theo hướng dẫn.
 
-## Những điểm cần BTC trả lời và quyết định tạm thời
+## Đã hỏi BTC — đang chờ phản hồi
 
-1. **24 giờ hay 26 giờ; mốc bắt đầu/khóa/tag/nộp?** Quyết định tạm thời: không chốt mốc tuyệt đối trong ngày thi; chạy theo T0/T_end BTC xác nhận.
-2. **Mã viết trước theo Điều 9.2 có được chuẩn bị solver/harness không, phần nào không tính điểm?** Bao gồm script thống kê dataset, local verifier và benchmark harness viết trước nhưng không đóng gói vào sản phẩm. Quyết định: chưa tạo solver/sản phẩm hoặc tái sử dụng code trong submission trước khi BTC giải thích; tiếp tục nghiên cứu tài liệu, pseudocode và thiết kế protocol.
-3. **Leaderboard WA/runtime hay thang 100 điểm ở Điều 15–16 quyết định giải ra sao?** Quyết định: proposal nói rõ metric theo đề và không hứa xếp hạng.
-4. **10 đội chung kết so với placeholder [30] đội sơ loại?** Quyết định: chờ thông báo, không dự báo số suất.
-5. **Trường dữ liệu cá nhân nào bắt buộc khi đăng ký?** Quyết định: chỉ thu tối thiểu đã xác minh; xử lý trường nhạy cảm ngoài repo, không gửi qua AI.
-6. **Môi trường, ngôn ngữ, checker/leaderboard và giới hạn runtime chính xác?** Quyết định: chưa giả định website visualizer chính là grader; chờ BTC hoặc tài liệu kỹ thuật.
-7. **Sai khác README dataset và đề:** tiếp tục ghi nguồn/version; không suy ra hidden-test distribution từ 1000 file train.
+Ngày 07/12/2026 lúc 18:53 (giờ Việt Nam), Huy (R1) gửi email tới địa chỉ BTC được ghi trong Điều 2 và Điều 36 của Thể lệ: [mở email](https://mail.google.com/mail/u/?authuser=huyle03pk%40gmail.com#all/1a2505a69286d4f3). Thư hỏi 8 điểm dưới đây; chưa có phản hồi tại thời điểm cập nhật.
 
+1. **Giờ đóng form đăng ký ngày 20/12 và múi giờ áp dụng.**
+2. **24 giờ hay 26 giờ;** T0, thời điểm dừng nhận commit/tag và hạn nộp 11:15.
+3. **Mã/công cụ chuẩn bị trước theo Điều 9.1–9.2:** script thống kê, local verifier, benchmark harness có thể được chuẩn bị trước không; điều kiện công khai/khai báo và ranh giới với mã sản phẩm.
+4. **Leaderboard WA/runtime hay thang 100 điểm ở Điều 15–16** quyết định thứ hạng/giải ra sao.
+5. **10 đội chung kết so với placeholder [30] đội sơ loại:** số 30 đã chốt chưa, tiêu chí và bước vào chung kết.
+6. **Dữ liệu ở Mẫu S1:** bản hiện hành có ngày sinh, giới tính, địa chỉ; hỏi trường nào bắt buộc, mục đích/thời hạn lưu và link thông báo dữ liệu. Bản mẫu đã rà không có trường CCCD/ngân hàng; Điều 18 giới hạn việc thu số định danh/ngân hàng cho người đạt giải.
+7. **Môi trường chấm:** OS, ngôn ngữ/toolchain, cách gọi, bộ nhớ, cách tính 2 phút mỗi bộ, checker và leaderboard.
+8. **Phiên bản đề/tập test:** đề ban hành 02/12 có cố định tại khai mạc không; giới hạn tập ẩn theo ràng buộc tổng quát nào và tài liệu nào là chuẩn khi thống kê tập train khác README.
+
+Cho đến khi BTC làm rõ Điều 9.1–9.2, nhóm tiếp tục nghiên cứu tài liệu, pseudocode và thiết kế protocol; chưa viết hoặc tái sử dụng code sản phẩm dự thi.
 ## Theo dõi rủi ro
 
 | Rủi ro | Dấu hiệu sớm | Hành động |
