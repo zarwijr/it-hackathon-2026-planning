@@ -1,6 +1,6 @@
 # IT Hackathon 2026 — kế hoạch điều phối
 
-Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh yêu cầu; đã có 3 nguyện vọng vai trò sơ bộ, chưa chốt phân công; chưa viết solver dự thi**. Repository này dùng riêng để nghiên cứu và điều phối, không phải repository nộp chung kết.
+Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh yêu cầu; đã nhận 4/5 nguyện vọng sơ bộ, có lịch ban đầu của Huyền, Trúc và Trinh; chưa chốt phân công; chưa viết solver dự thi**. Repository này dùng riêng để nghiên cứu và điều phối, không phải repository nộp chung kết.
 
 ## Mục tiêu đội
 
@@ -79,11 +79,11 @@ Vì thế, chia chuyên nghiệp theo **đầu ra, chủ sở hữu, người re
 
 Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh sách vai trò được hỏi, **không phải** số GitHub Issue:
 
-- Ánh Dương xin vai trò số 4 (**R4 — dữ liệu và thiết kế thực nghiệm**), nêu có nền tảng dữ liệu.
-- Ngọc Huyền xin vai trò số 2 (**R2 — hình học và xác thực**).
-- Thanh Trúc xin vai trò số 3 (**R3 — thuật toán xếp**).
-- Đã hỏi Nhật Trinh chọn **R1 hoặc R5** và xin lịch tham gia; đang chờ trả lời.
-- Chưa có lịch sẵn sàng và lựa chọn thứ hai của ba bạn đã chọn. Chưa chốt chủ sở hữu **R1 và R5**.
+- **Ánh Dương:** chọn mảng 4 (**R4 — dữ liệu và thiết kế thực nghiệm**), có nền tảng dữ liệu; chưa gửi lịch tham gia hoặc nguyện vọng thứ hai.
+- **Ngọc Huyền:** nguyện vọng 1 mảng 2 (**R2 — hình học, JSON và Validator**); nguyện vọng 2 hỗ trợ mảng 1 (proposal) hoặc mảng 3 (thuật toán). Rảnh các ngày đến 20/12 và full-time 26–27/12.
+- **Thanh Trúc:** chọn mảng 3 (**R3 — thuật toán xếp**); có thể tham gia đến 20/12 và ngày thi 26–27/12 nếu được báo trước. Bạn mới tiếp xúc dạng thuật toán này và mong có người hỗ trợ/review.
+- **Vũ Thị Nhật Trinh:** chọn mảng 5 (**R5 — tích hợp/kiểm thử/demo**), sẵn sàng hỗ trợ slide và thuyết trình kỹ thuật; có thể tham gia đến 20/12 và full-time 26–27/12 nếu được báo lịch trước.
+- Trong nhóm 5 người đã có 4 lựa chọn sơ bộ; đang chờ lịch và nguyện vọng thứ hai của Dương. R1 chưa có người xác nhận; các vai trò và GitHub Issues vẫn chưa được gán chính thức.
 
 ### Mô tả vai trò theo trách nhiệm và đầu ra
 
@@ -91,9 +91,15 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 |---|---|---|---|---|
 | **R1. Nhóm trưởng/điều phối hồ sơ** | Chờ nhóm trưởng xác nhận | Theo dõi hạn và câu hỏi BTC; giữ bảng yêu cầu/quyết định; điều phối proposal, tên đề tài, hồ sơ; theo dõi bàn giao và tiến độ trong cả ngày thi; ghép nội dung từ các chuyên môn. | Clarification register có nguồn/trạng thái; proposal đủ B1, B2, B4, B5, B6; B3 chỉ khi có kết quả thật; checklist hồ sơ và hạn. Người này biên tập, không phải tự viết toàn bộ nội dung. | Mỗi vai trò chuyên môn cung cấp một phần nội dung và nguồn; điều phối viên/Codex cập nhật backlog. |
 | **R2. Hình học và xác thực** | Ngọc Huyền — nguyện vọng tạm thời | Chốt hợp đồng JSON và các bất biến hình học: xoay+tịnh tiến không lật, biên vải, khe 1 mm, đủ quantity theo set, epsilon; phân loại ca biên. | Bảng schema + geometry checklist; ma trận ca đa giác/tròn, lõm/lồng nhau, chạm biên, khe dưới/đúng/trên 1 mm; quy trình xác nhận output. Chỉ viết mã sản phẩm sau khi quy định được làm rõ. | Thanh Trúc review khả năng dùng với solver; Dương cung cấp hình dạng/ca đại diện. |
-| **R3. Thuật toán xếp** | Thanh Trúc — nguyện vọng tạm thời | Nghiên cứu cách tăng số bộ mà vẫn luôn giữ nghiệm hợp lệ; so sánh baseline và các hướng cải tiến; ước lượng ngân sách 2 phút/test. | Bản thiết kế/pseudocode, giả định và rủi ro, thứ tự thử nghiệm, fallback hợp lệ và tiêu chí dừng; không tuyên bố phương án thắng trước benchmark. Chưa tạo solver trước khi BTC làm rõ code chuẩn bị. | Ngọc Huyền review hình học; Ánh Dương giúp xây chỉ số và so sánh thực nghiệm. |
+| **R3. Thuật toán xếp** | Thanh Trúc — nguyện vọng tạm thời; cần ghép hỗ trợ/review do mới tiếp xúc dạng bài | Nghiên cứu cách tăng số bộ mà vẫn luôn giữ nghiệm hợp lệ; so sánh baseline và các hướng cải tiến; ước lượng ngân sách 2 phút/test. | Bản thiết kế/pseudocode, giả định và rủi ro, thứ tự thử nghiệm, fallback hợp lệ và tiêu chí dừng; chia thành bước nhỏ, không để Trúc tự gánh. Không tuyên bố phương án thắng trước benchmark. Chưa tạo solver trước khi BTC làm rõ code chuẩn bị. | Ngọc Huyền review giao điểm hình học/thuật toán theo nguyện vọng 2 nếu tải phù hợp; Ánh Dương hỗ trợ metric/so sánh thực nghiệm. |
 | **R4. Dữ liệu và thiết kế thực nghiệm** | Ánh Dương — nguyện vọng tạm thời | Thống kê 1000 input công khai; đối chiếu sai khác README/đề; thiết kế tập phát triển/đánh giá và phép đo. | Báo cáo thống kê có phiên bản/danh sách file và quy trình tái lập; benchmark protocol ghi validity, số bộ n, WA, runtime, seed/cấu hình; không nhận diện hay hardcode theo test. Chờ làm rõ trước khi viết harness có thể thuộc sản phẩm. | Làm với Thanh Trúc về metric/so sánh; gửi ca đại diện cho Ngọc Huyền. |
-| **R5. Tích hợp, phát hành và điều phối demo** | Chờ Nhật Trinh phản hồi | Chốt giao diện giữa module, quy trình repo/commit/tag, README/chạy thử và chuẩn bị diễn tập nộp bài. Vai trò này ráp nội dung, không sở hữu mọi code hay toàn bộ slide/video. | Interface map; checklist build/run/output, repo/commit/tag và khai báo AI/giấy phép; khung README; run-of-show cho demo/pitch. Mỗi chủ sở hữu kỹ thuật cung cấp bằng chứng và phần demo của mình; R5 chỉ tích hợp, kiểm tra và điều phối. | Nhận artifact của cả bốn vai trò; có một kỹ thuật viên khác review quy trình phát hành. |
+| **R5. Tích hợp, phát hành và điều phối demo** | Nhật Trinh — nguyện vọng mảng 5 tạm thời; ưu tiên tích hợp/kiểm thử/demo | Chốt giao diện giữa module, quy trình repo/commit/tag, README/chạy thử và chuẩn bị diễn tập nộp bài. Vai trò này ráp nội dung, không sở hữu mọi code hay toàn bộ slide/video. | Interface map; checklist build/run/output, repo/commit/tag và khai báo AI/giấy phép; khung README; run-of-show cho demo/pitch. Mỗi chủ sở hữu kỹ thuật cung cấp bằng chứng và phần demo của mình; R5 chỉ tích hợp, kiểm tra và điều phối. | Nhận artifact của cả bốn vai trò; có một kỹ thuật viên khác review quy trình phát hành. |
+
+### Câu hỏi về thuyết trình chung kết
+
+- Thể lệ, Điều 12.2: mỗi đội trình bày tối đa 5 phút và trả lời Q&A tối đa 3 phút; không ghi rằng mọi thành viên đều phải nói hoặc quy định cách chia lượt.
+- Tiêu chí Điều 15 dành 10 điểm cho “Thuyết trình & phản biện”, gồm trình bày rõ, trả lời câu hỏi và phân công trong đội.
+- Phương án đề xuất cho đội: chọn một người trình bày chính, thêm người phụ trách demo/kỹ thuật nếu cần; mọi thành viên chuẩn bị câu trả lời cho phần mình. Đây là cách tổ chức nội bộ, không phải yêu cầu bắt buộc của BTC. Chưa liên hệ BTC để xác nhận có hướng dẫn bổ sung hay không.
 
 ### Liên kết mã vai trò với GitHub Issues
 
@@ -128,7 +134,7 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 - **Đến hạn đăng ký 20/12:** R1 điều phối và ghép proposal; R2/R3/R4 mỗi người cung cấp nội dung chuyên môn ngắn có nguồn. R5 có thể chuẩn bị giao diện, cấu trúc tài liệu và checklist, chưa cần ôm phần demo hoàn chỉnh.
 - **Trong hackathon:** R2 và R3 là hai mảng kỹ thuật nặng nhất; R4 đo kết quả và phản hồi cho R3; R5 điều phối tích hợp/phát hành; R1 theo dõi quyết định, tuân thủ và trình bày. Không để R5 phải viết thay slide của các vai trò khác.
 - **Review chéo:** R2 ↔ R3; R3 ↔ R4; R5 nhận checklist từ tất cả; proposal và bài thuyết trình có đóng góp từ từng người.
-- **Chưa thể kết luận số giờ của mỗi người đã bằng nhau** vì nhóm chưa gửi lịch rảnh, lựa chọn thứ hai và mức độ sẵn sàng ngày thi. Khi có phản hồi, chia lại phần việc theo tải thực tế; không ép cân bằng bằng cách đếm số issue.
+- **Chưa thể kết luận số giờ của mỗi người đã bằng nhau.** Đã có lịch ban đầu của Huyền, Trúc và Trinh; cần Dương bổ sung lịch/nguyện vọng thứ hai, rồi mới ước lượng lại tải theo thời gian thực tế. Không ép cân bằng bằng cách đếm số issue.
 - Trạng thái hiện tại là nguyện vọng tạm thời, không phải phân công cuối cùng. Chưa tạo solver hoặc benchmark code trong giai đoạn chờ BTC làm rõ quy định.
 
 
