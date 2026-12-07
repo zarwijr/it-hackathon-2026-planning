@@ -1,8 +1,10 @@
 # IT Hackathon 2026 — kế hoạch điều phối
 
-Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **đang xác minh yêu cầu; đã nhận 4/5 nguyện vọng sơ bộ, có lịch ban đầu của Huyền, Trúc và Trinh; chưa chốt phân công; chưa viết solver dự thi**. Repository này dùng riêng để nghiên cứu và điều phối, không phải repository nộp chung kết.
+Cập nhật: 07/12/2026 (giờ Việt Nam). Trạng thái: **Huy xác nhận là R1/nhóm trưởng; R2–R5 ghép theo nguyện vọng để nhóm rà soát; đã nhận lịch của Huyền, Trúc và Trinh, còn chờ lịch Dương; chưa viết solver dự thi**. Repository này dùng riêng để nghiên cứu và điều phối, không phải repository nộp chung kết.
 
 ## Mục tiêu đội
+
+Kế hoạch có ngày giờ, đầu ra từng người, runbook ngày thi và mạch thuyết trình nằm tại [ROADMAP.md](ROADMAP.md) (bản 0.1, giờ Việt Nam). Vai trò R1–R5 là phân công làm việc đề xuất để thành viên rà soát; chưa đặt GitHub assignees vì chưa có username xác nhận.
 
 Đăng ký hợp lệ, hoàn thiện proposal đúng mẫu, chuẩn bị một cách giải có thể tạo bố trí hợp lệ trong giới hạn thời gian, rồi trình bày được kết quả và phần việc do đội tự thực hiện. Ưu tiên theo thứ tự: **đúng thể lệ → luôn có lời giải hợp lệ → tăng số bộ → benchmark ổn định → demo và thuyết trình**.
 
@@ -83,13 +85,13 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 - **Ngọc Huyền:** nguyện vọng 1 mảng 2 (**R2 — hình học, JSON và Validator**); nguyện vọng 2 hỗ trợ mảng 1 (proposal) hoặc mảng 3 (thuật toán). Rảnh các ngày đến 20/12 và full-time 26–27/12.
 - **Thanh Trúc:** chọn mảng 3 (**R3 — thuật toán xếp**); có thể tham gia đến 20/12 và ngày thi 26–27/12 nếu được báo trước. Bạn mới tiếp xúc dạng thuật toán này và mong có người hỗ trợ/review.
 - **Vũ Thị Nhật Trinh:** chọn mảng 5 (**R5 — tích hợp/kiểm thử/demo**), sẵn sàng hỗ trợ slide và thuyết trình kỹ thuật; có thể tham gia đến 20/12 và full-time 26–27/12 nếu được báo lịch trước.
-- Trong nhóm 5 người đã có 4 lựa chọn sơ bộ; đang chờ lịch và nguyện vọng thứ hai của Dương. R1 chưa có người xác nhận; các vai trò và GitHub Issues vẫn chưa được gán chính thức.
+- Trong nhóm 5 người, Huy xác nhận là R1/nhóm trưởng. R2–R5 được ghép theo nguyện vọng của Huyền, Trúc, Dương và Trinh để bắt đầu lập kế hoạch; Dương còn xác nhận lịch và nguyện vọng thứ hai. Đây là phân công làm việc đề xuất, cần nhóm xác nhận.
 
 ### Mô tả vai trò theo trách nhiệm và đầu ra
 
 | Vai trò | Người phụ trách | Trách nhiệm chính | Đầu ra và điều kiện hoàn tất | Phối hợp/review |
 |---|---|---|---|---|
-| **R1. Nhóm trưởng/điều phối hồ sơ** | Chờ nhóm trưởng xác nhận | Theo dõi hạn và câu hỏi BTC; giữ bảng yêu cầu/quyết định; điều phối proposal, tên đề tài, hồ sơ; theo dõi bàn giao và tiến độ trong cả ngày thi; ghép nội dung từ các chuyên môn. | Clarification register có nguồn/trạng thái; proposal đủ B1, B2, B4, B5, B6; B3 chỉ khi có kết quả thật; checklist hồ sơ và hạn. Người này biên tập, không phải tự viết toàn bộ nội dung. | Mỗi vai trò chuyên môn cung cấp một phần nội dung và nguồn; điều phối viên/Codex cập nhật backlog. |
+| **R1. Nhóm trưởng/điều phối hồ sơ** | Huy; Codex hỗ trợ phần Huy giao | Theo dõi hạn và câu hỏi BTC; giữ bảng yêu cầu/quyết định; điều phối proposal, tên đề tài, hồ sơ; theo dõi bàn giao và tiến độ trong cả ngày thi; ghép nội dung từ các chuyên môn. | Clarification register có nguồn/trạng thái; proposal đủ B1, B2, B4, B5, B6; B3 chỉ khi có kết quả thật; checklist hồ sơ và hạn. Người này biên tập, không phải tự viết toàn bộ nội dung. | Mỗi vai trò chuyên môn cung cấp một phần nội dung và nguồn; điều phối viên/Codex cập nhật backlog. |
 | **R2. Hình học và xác thực** | Ngọc Huyền — nguyện vọng tạm thời | Chốt hợp đồng JSON và các bất biến hình học: xoay+tịnh tiến không lật, biên vải, khe 1 mm, đủ quantity theo set, epsilon; phân loại ca biên. | Bảng schema + geometry checklist; ma trận ca đa giác/tròn, lõm/lồng nhau, chạm biên, khe dưới/đúng/trên 1 mm; quy trình xác nhận output. Chỉ viết mã sản phẩm sau khi quy định được làm rõ. | Thanh Trúc review khả năng dùng với solver; Dương cung cấp hình dạng/ca đại diện. |
 | **R3. Thuật toán xếp** | Thanh Trúc — nguyện vọng tạm thời; cần ghép hỗ trợ/review do mới tiếp xúc dạng bài | Nghiên cứu cách tăng số bộ mà vẫn luôn giữ nghiệm hợp lệ; so sánh baseline và các hướng cải tiến; ước lượng ngân sách 2 phút/test. | Bản thiết kế/pseudocode, giả định và rủi ro, thứ tự thử nghiệm, fallback hợp lệ và tiêu chí dừng; chia thành bước nhỏ, không để Trúc tự gánh. Không tuyên bố phương án thắng trước benchmark. Chưa tạo solver trước khi BTC làm rõ code chuẩn bị. | Ngọc Huyền review giao điểm hình học/thuật toán theo nguyện vọng 2 nếu tải phù hợp; Ánh Dương hỗ trợ metric/so sánh thực nghiệm. |
 | **R4. Dữ liệu và thiết kế thực nghiệm** | Ánh Dương — nguyện vọng tạm thời | Thống kê 1000 input công khai; đối chiếu sai khác README/đề; thiết kế tập phát triển/đánh giá và phép đo. | Báo cáo thống kê có phiên bản/danh sách file và quy trình tái lập; benchmark protocol ghi validity, số bộ n, WA, runtime, seed/cấu hình; không nhận diện hay hardcode theo test. Chờ làm rõ trước khi viết harness có thể thuộc sản phẩm. | Làm với Thanh Trúc về metric/so sánh; gửi ca đại diện cho Ngọc Huyền. |
@@ -103,7 +105,7 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 
 ### Liên kết mã vai trò với GitHub Issues
 
-**R1–R5 là mã vai trò; Issue #1–#5 là mã công việc trên GitHub.** Hai hệ mã độc lập nhau. Người nhận vai trò chịu trách nhiệm chính cho các đầu ra ở cột giữa; vai trò hỗ trợ đóng góp phần liên quan. Các Issue vẫn chưa được gán chính thức.
+**R1–R5 là mã vai trò; Issue #1–#5 là mã công việc trên GitHub.** Hai hệ mã độc lập nhau. Người nhận vai trò chịu trách nhiệm chính cho các đầu ra ở cột giữa; vai trò hỗ trợ đóng góp phần liên quan. Owner và hạn đề xuất được ghi trong ROADMAP.md và từng Issue; chưa đặt GitHub assignees.
 
 | Vai trò | Issue phụ trách chính | Ranh giới trách nhiệm |
 |---|---|---|
@@ -142,5 +144,5 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 
 - Chỉ đưa kết luận đã đọc từ đề/thể lệ/website vào mục “đã xác minh”; giữ riêng suy luận AI và câu hỏi chờ BTC.
 - Không đưa CCCD, tài khoản ngân hàng, ngày sinh, địa chỉ hoặc dữ liệu riêng của thành viên vào repository.
-- Chưa gán vai trò hoặc công khai code; thảo luận hướng nghiên cứu và hoàn thiện proposal trước.
+- R1 đã xác nhận là Huy; R2–R5 là ghép theo nguyện vọng đang chờ nhóm rà soát. Chưa tạo solver/code sản phẩm khi quy định code viết trước chưa được làm rõ.
 - Không dùng repository điều phối làm repository nộp bài.
