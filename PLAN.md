@@ -107,6 +107,20 @@ Các số thành viên dùng khi trả lời Zalo là số thứ tự trong danh
 | R4 — Dữ liệu/thực nghiệm | Phần benchmark của [#2 nghiên cứu/benchmark](https://github.com/zarwijr/it-hackathon-2026-planning/issues/2) | R4 sở hữu thống kê, tập đánh giá và metric; không quyết định thay R3 hướng solver. |
 | R5 — Tích hợp/demo | [#3 chung kết/nộp bài/demo](https://github.com/zarwijr/it-hackathon-2026-planning/issues/3) | R5 điều phối interface/release; mỗi người tự cung cấp bằng chứng và nội dung chuyên môn của mình. |
 
+### Ước lượng tải tương đối theo giai đoạn
+
+Đây là **ước lượng định tính theo khối lượng/rủi ro**, chưa phải giờ công đo được. Lịch rảnh và mức sẵn sàng của các bạn chưa có đủ, nên bảng này dùng để thấy các đỉnh tải và chỗ cần san.
+
+| Vai trò | Đến hạn đăng ký 20/12 | Chuẩn bị 21–25/12 | Trong ngày thi | Đỉnh tải và cách san |
+|---|---|---|---|---|
+| R1 — điều phối hồ sơ | Cao | Trung bình | Trung bình | Cao trước hạn; R2/R3/R4 tự viết phần chuyên môn, R1 chỉ tổng hợp/biên tập; chia câu hỏi BTC theo chủ đề. |
+| R2 — hình học/xác thực | Thấp–trung bình | Trung bình | Cao | Cao khi phải kiểm tra output; R3 review khả năng tích hợp, R4 đưa mẫu hình đại diện. |
+| R3 — thuật toán | Trung bình | Cao | Cao | Cao liên tục ở phần kỹ thuật; chốt interface/fallback với R2 và để R4 đo độc lập, không tự kết luận hiệu năng. |
+| R4 — dữ liệu/thực nghiệm | Trung bình | Trung bình | Cao | Tải tăng khi chạy benchmark; protocol và script đo phải sẵn sàng trước ngày thi nếu thể lệ cho phép. |
+| R5 — tích hợp/demo | Thấp | Trung bình | Cao, dồn cuối | Dễ bị “dồn việc cuối”; mỗi người tự cung cấp README/slide/bằng chứng phần mình, R5 ráp theo checklist và timebox. |
+
+**Kết luận về độ đều:** thiết kế hiện tại chia rõ trách nhiệm, nhưng chưa chứng minh mỗi người sẽ làm số giờ ngang nhau. R1 nặng trước hạn; R2/R3/R4 nặng về kỹ thuật trong ngày thi; R5 có đỉnh tích hợp cuối. Cân bằng bằng cách san phần viết proposal và demo cho cả đội, có đầu ra/giờ chốt theo từng giai đoạn, rồi hỏi lại lịch và lựa chọn thứ hai trước khi chốt. Nếu một người ít thời gian, tách một deliverable nhỏ cho reviewer/hỗ trợ thay vì dồn cả vai trò cho họ.
+
 ### Cách cân tải theo giai đoạn
 
 - **Đến hạn đăng ký 20/12:** R1 điều phối và ghép proposal; R2/R3/R4 mỗi người cung cấp nội dung chuyên môn ngắn có nguồn. R5 có thể chuẩn bị giao diện, cấu trúc tài liệu và checklist, chưa cần ôm phần demo hoàn chỉnh.
