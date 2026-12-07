@@ -4,7 +4,7 @@ Cập nhật: 07/12/2026, giờ Việt Nam (UTC+7). Đây là kế hoạch đi�
 
 ## Đích đến
 
-**Đến 19/12/2026 18:00:** có bộ hồ sơ đăng ký hoàn chỉnh, có nguồn, không chứa dữ liệu cá nhân vượt quá yêu cầu đã xác minh; nộp nội bộ trước hạn chính thức 20/12 để có thời gian xử lý lỗi.
+**Đến 19/12/2026 18:00:** Huy nộp bộ hồ sơ đăng ký chính thức đã được nhóm duyệt. Đây là hạn sớm do đội tự đặt, trước hạn BTC 20/12 (chưa rõ giờ đóng), để còn xử lý lỗi form; lưu biên nhận và bản cuối ở nơi riêng.
 
 **Đến khai mạc Hackathon:** có proposal thống nhất, hiểu rõ đầu vào/đầu ra và các bất biến hình học, có thiết kế thuật toán cùng benchmark protocol, runbook tích hợp/thuyết trình; các câu hỏi mâu thuẫn đã được BTC trả lời hoặc được ghi là rủi ro. Chưa viết solver hoặc code sản phẩm trước khi BTC giải thích Điều 9.1/9.2.
 
@@ -53,13 +53,36 @@ Các giờ dưới đây là mốc nhóm đề xuất, không phải hạn của
 | **16/12, 20:00** | R5 + cả nhóm | Diễn tập đọc proposal và pitch nội bộ 1 lần; sửa jargon, mâu thuẫn và chỗ chưa có bằng chứng. |
 | **17/12, 20:00** | Huy + Huyền | Kiểm tra điều kiện đội, tên đội/đề tài, form, nguồn, dữ liệu nhạy cảm, định dạng; tạo bản nộp final-candidate. |
 | **18/12, 18:00** | Cả nhóm; Huy chốt | Sign-off từng thành viên; rà cuối proposal và xác nhận giờ nộp. Nếu thiếu phản hồi, ghi rõ người/mục đang chờ và báo Huy. |
-| **19/12, 18:00** | Huy (nộp), Trinh (checklist), một người review | Hạn nội bộ nộp đăng ký. Lưu biên nhận/link và bản cuối ở nơi riêng; không đưa dữ liệu nhạy cảm vào GitHub. |
+| **19/12, 18:00** | Huy (nộp chính thức), Trinh (checklist), một người review | Hạn nội bộ của đội để nộp form đăng ký chính thức. Lưu biên nhận/link và bản cuối ở nơi riêng; không đưa dữ liệu nhạy cảm vào GitHub. |
 | **20/12** | Huy | Hạn BTC hiện công bố, giờ đóng chưa rõ. Kiểm tra trạng thái/biên nhận; xử lý lỗi form ngay khi phát hiện. |
 | **21/12** | Cả nhóm | Vòng sơ loại nếu BTC tổ chức; đề/rules hiện ghi ngày này nhưng danh sách “tối đa [30]” là placeholder. |
 | **22/12** | Huy + Trinh | Đọc kết quả/hướng dẫn kỹ thuật nếu có; cập nhật mốc, điều kiện runtime, repository và scoring từ nguồn chính thức. |
 | **23/12, 20:00** | Huyền + Trúc + Dương + Trinh | Freeze thiết kế/contract và runbook. Mã sản phẩm chỉ bắt đầu theo cách BTC xác nhận phù hợp Điều 9; nếu chưa có lời giải thích, tiếp tục dừng ở pseudocode/tài liệu. |
 | **24/12, 20:00** | Trinh + Huy | Runbook ngày thi và khai báo AI/thư viện; kiểm tra sẵn sàng thiết bị/tài khoản/link. Không đưa dữ liệu cá nhân lên công cụ ngoài. |
 | **25/12, 18:00** | Cả nhóm; Trinh điều phối | Diễn tập pitch 5 phút + Q&A 3 phút theo nội dung được phép; mọi số liệu là số đã chạy và lưu bằng chứng, nếu chưa có thì trình bày kế hoạch/rủi ro thay vì giả lập kết quả. |
+
+## Cân tải, dependency và cổng nghiệm thu
+
+Các ước lượng dưới đây là **giờ công dự kiến đến 19/12**, không phải giờ đã cam kết; phải hiệu chỉnh khi từng người xác nhận lịch trước 08/12. Mục tiêu là giữ phần chuẩn bị đăng ký ở khoảng 4–6 giờ/người, không đếm số issue để kết luận công bằng.
+
+| Owner | Ước lượng giờ chuẩn bị | Cách giữ tải trong giới hạn |
+|---|---:|---|
+| Huy / R1 | 4–6h | Ghép và biên tập; chủ mảng tự viết ý chuyên môn và nguồn. |
+| Huyền / R2 | 4–6h | Geometry contract v0 + ma trận ca; hỗ trợ Trúc một phiên review ngắn theo nguyện vọng phụ. |
+| Trúc / R3 | 4–6h | Nghiên cứu/pseudocode theo lát nhỏ; không cần khảo sát mọi thuật toán. |
+| Dương / R4 | 4–6h dự kiến, **rủi ro vượt mức** | Thử thống kê 100 file đầu trước 09/12 để ước lượng; nếu toàn bộ 1000 file vượt tải hoặc Dương thiếu giờ, giữ ownership ở Dương nhưng nhờ Huy/Trúc hỗ trợ một phần sau khi thống nhất. |
+| Trinh / R5 | 4–6h | Chốt interface/demo checklist; mỗi chủ mảng tự cung cấp bằng chứng/slide chuyên môn. |
+
+Đây chưa chứng minh tải thực tế ngang nhau. Chỉ có lịch ban đầu của Huyền, Trúc và Trinh; Dương còn xác nhận, lịch Huy chưa được ước lượng. Sau phản hồi, cập nhật giờ dự kiến và giảm phạm vi deliverable nếu vượt khung, không lặng lẽ chuyển trách nhiệm.
+
+**Dependency R2↔R3:** đầu ra 09/12 của R2 là contract v0 để R3 bắt đầu; chưa khóa bất biến mới. Trúc có thể làm thiết kế song song từ đề, rồi gửi yêu cầu sửa contract ngày 10/12. Huyền + Trúc chốt contract tương thích ở cross-review 14/12 và đưa vào proposal v1 ngày 15/12. Nếu Huyền đồng ý, bố trí một phiên 30–45 phút review pseudocode cho Trúc; đây là hỗ trợ đề xuất, chưa xác nhận.
+
+**Cổng nghiệm thu trước khi khóa phân vai:**
+- 08/12 20:00: mỗi người phản hồi role, giờ có thể làm, xung đột lịch và blocker; chỉ sau đó mới giữ deadline 11/12 của R4.
+- 09/12: R2 giao geometry/JSON v0 và mở câu hỏi; R4 báo tiến độ thử trên 100 file đầu (nếu dùng cách thống kê nào bị xem là viết code sản phẩm, không tái sử dụng vào sản phẩm trước khi BTC làm rõ).
+- 12/12: R5 có sơ đồ luồng input→placement→validation→output; R2/R3 xác nhận interface khả thi; chọn người review checklist phát hành (đề xuất R2, cần xác nhận).
+- 14/12: review chéo có comment cụ thể hoặc nêu “không còn blocker”; mọi thay đổi contract được đưa vào decision log.
+- 18/12: sign-off bởi từng thành viên; 19/12 Huy nộp hồ sơ chính thức theo hạn nội bộ.
 
 ## Runbook Hackathon 26–27/12
 
@@ -96,7 +119,7 @@ Phân lượt là phương án nội bộ, không phải yêu cầu BTC mọi th
 ## Những điểm cần BTC trả lời và quyết định tạm thời
 
 1. **24 giờ hay 26 giờ; mốc bắt đầu/khóa/tag/nộp?** Quyết định tạm thời: không chốt mốc tuyệt đối trong ngày thi; chạy theo T0/T_end BTC xác nhận.
-2. **Mã viết trước theo Điều 9.2 có được chuẩn bị solver/harness không, phần nào không tính điểm?** Quyết định: chưa tạo solver/sản phẩm trước sự kiện; chỉ nghiên cứu tài liệu, pseudocode và kế hoạch.
+2. **Mã viết trước theo Điều 9.2 có được chuẩn bị solver/harness không, phần nào không tính điểm?** Bao gồm script thống kê dataset, local verifier và benchmark harness viết trước nhưng không đóng gói vào sản phẩm. Quyết định: chưa tạo solver/sản phẩm hoặc tái sử dụng code trong submission trước khi BTC giải thích; tiếp tục nghiên cứu tài liệu, pseudocode và thiết kế protocol.
 3. **Leaderboard WA/runtime hay thang 100 điểm ở Điều 15–16 quyết định giải ra sao?** Quyết định: proposal nói rõ metric theo đề và không hứa xếp hạng.
 4. **10 đội chung kết so với placeholder [30] đội sơ loại?** Quyết định: chờ thông báo, không dự báo số suất.
 5. **Trường dữ liệu cá nhân nào bắt buộc khi đăng ký?** Quyết định: chỉ thu tối thiểu đã xác minh; xử lý trường nhạy cảm ngoài repo, không gửi qua AI.
@@ -109,7 +132,7 @@ Phân lượt là phương án nội bộ, không phải yêu cầu BTC mọi th
 |---|---|---|
 | Lịch BTC/code window chưa rõ | Không có trả lời đến 22/12 | Huy cập nhật nhóm; giữ ranh giới “chỉ nghiên cứu”; không chuyển code chuẩn bị vào bài dự thi. |
 | Trúc bị quá tải thuật toán mới | Không có baseline/pseudocode 10/12 | Huyền ghép cặp review ngắn; giảm số hướng cải tiến; giữ một baseline đơn giản làm mốc. |
-| Dương chưa phản hồi lịch hoặc 1000-file task quá rộng | Chưa xác nhận 08/12 hoặc chưa có tiến độ 11/12 | Huy hỏi khung giờ; chia một lượt thống kê con/QA cho Huy hoặc Trúc mà Dương vẫn giữ ownership; không tự ý gán thêm người trước khi báo. |
+| Dương chưa phản hồi lịch hoặc 1000-file task quá rộng | Chưa xác nhận 08/12 hoặc thử nghiệm 100 file đầu cho thấy phần thống kê vượt khung | Huy hỏi khung giờ; chia một phần thống kê/QA cho Huy hoặc Trúc mà Dương vẫn giữ ownership, sau khi trao đổi; không tự ý gán thêm người. |
 | Proposal biến thành lời hứa chưa kiểm chứng | Claim không có nguồn hoặc số liệu | Huy yêu cầu nguồn/log hoặc đổi thành mục tiêu/giả thuyết. |
 | Tích hợp dồn cuối | Interface chưa rõ 12/12 | Trinh chốt định dạng artifact; chủ module tự làm checklist; mỗi buổi có người nhận bàn giao. |
 | Sai giờ khóa | 24/26h mâu thuẫn tồn tại | Dùng giờ BTC xác nhận, giữ buffer; không phụ thuộc vào lịch dự thảo. |
