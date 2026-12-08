@@ -69,7 +69,7 @@ Kế hoạch có ngày giờ, đầu ra từng người, runbook ngày thi và m
 | ID | Việc | Deliverable/tiêu chí hoàn tất |
 |---|---|---|
 | #1 | Hồ sơ đội và proposal | Tên đội/đề tài; hồ sơ thành viên tối thiểu; proposal đủ B1, B2, B4, B5, B6; B3 nếu có; mọi nguồn được trích dẫn; điểm bất nhất về dữ liệu cá nhân được hỏi BTC. |
-| #2 | Nghiên cứu thuật toán và benchmark | Bảng so sánh hướng baseline/heuristic, giả định và rủi ro; kế hoạch tập dev/holdout, seed, chỉ số WA/số bộ/thời gian/tính hợp lệ. Nghiên cứu trước; chờ làm rõ quy tắc code trước khi tạo solver. |
+| #2 | Nghiên cứu thuật toán và benchmark | Bảng so sánh hướng baseline/heuristic, giả định và rủi ro; kế hoạch tập dev/holdout, seed, chỉ số WA/số bộ/thời gian/tính hợp lệ. Triển khai và đo bản vòng loại theo roadmap. Việc kế thừa sang chung kết theo hướng dẫn BTC. |
 | #3 | Chuẩn bị chung kết và demo | Checklist repo mới, commit/tag, khai báo AI/thư viện, README, slide, video, demo và thuyết trình; xác nhận runtime và giờ khóa. |
 | #4 | Đầu vào, hình học, checker | Bảng schema JSON; quy tắc rigid transform, biên, khoảng cách, set đủ mảnh, epsilon; ca biên và quy trình kiểm tra vector trước xuất. |
 | #5 | Làm rõ với BTC | Câu trả lời có nguồn/ngày về giờ thi, chấm WA so với thang 100, 10 so với [30] đội, mã chuẩn bị trước, hồ sơ cá nhân cần thiết, sai khác dataset/đề, runtime/toolchain, leaderboard/checker. |
