@@ -158,3 +158,8 @@ Cho đến khi BTC làm rõ Điều 9.1–9.2, nhóm tiếp tục nghiên cứu 
 - Dương: nguyện vọng R4; nền tảng dữ liệu; còn chờ thời gian và nguyện vọng thứ hai.
 - Trinh: nguyện vọng R5; hỗ trợ slide/thuyết trình kỹ thuật; có thể tham gia đến 20/12 và full-time 26–27/12 nếu có lịch.
 - Nhóm Zalo hiện có 5 người. Kế hoạch này cần các thành viên xác nhận/điều chỉnh; không đánh đồng nguyện vọng với xác nhận cuối.
+
+## Cập nhật Zalo và email — 08/12/2026
+
+- **Ánh Dương (19:31 ngày 07/12):** do có lịch công ty, bạn đề nghị thực hiện việc ước lượng mẫu sau 09/12. Lịch mong muốn: buổi tối mỗi ngày sau 09/12; thứ Bảy và Chủ nhật cả ngày. Bạn nhận xét sơ bộ file JSON có vẻ nhẹ, nhưng chưa báo kết quả pilot hoặc xác nhận hoàn thành thống kê 1.000 file ngày 11/12. Mốc pilot trước 09/12 không còn phù hợp; điều chỉnh sau khi thống nhất thời gian và khối lượng với Dương.
+- Đến lúc kiểm tra 08/12, chưa có thư trả lời trong chuỗi email hỏi BTC ngày 07/12; tìm thư từ địa chỉ BTC kể từ 07/12 chưa thấy thư mới.
