@@ -2,6 +2,29 @@
 
 Cập nhật: 07/12/2026, giờ Việt Nam (UTC+7). Đây là kế hoạch điều phối bản 0.1 để nhóm rà soát. Huy là R1 và chịu trách nhiệm điều phối; Codex hỗ trợ phần nghiên cứu, kế hoạch, ghi quyết định và cập nhật backlog theo yêu cầu của Huy. R2–R5 đang ghép theo nguyện vọng đã gửi, chưa coi là phân công cuối cùng cho tới khi thành viên xác nhận. Lịch của Dương và giờ đóng form chưa rõ.
 
+## Kế hoạch bắt đầu 08/12 — bản đề xuất cập nhật
+
+Kế hoạch này thay thế các mốc R4 cũ bên dưới khi có mâu thuẫn; mọi giờ theo Việt Nam và cần thành viên xác nhận. BTC chưa trả lời. Mục tiêu trước thi là hoàn tất hồ sơ, thiết kế, quy trình và diễn tập; sản phẩm dự thi phải theo thể lệ và hướng dẫn BTC.
+
+| Hạn đề xuất | Người | Đầu ra |
+|---|---|---|
+| 08/12 20:00 | Huy + cả nhóm | Chốt phương thức làm việc, xác nhận vai trò/lịch; Huy lập khung proposal và danh mục câu hỏi BTC. |
+| 09/12 20:00 | Huyền; Trúc góp ý | Schema input/output và checklist ràng buộc, ma trận ca biên v0; Trúc nghiên cứu baseline song song. |
+| 10/12 20:00 | Trúc; Huyền review nếu đồng ý | Pseudocode baseline và fallback, tối đa hai hướng cải tiến; ghi giả định/rủi ro. Dương bắt đầu pilot 100 file chọn rải đều, tách thời gian thiết lập/xử lý/review. |
+| 11/12 20:00 | Dương; Huy hỗ trợ | Báo cáo pilot, protocol đánh giá v0 và ước lượng tải; thống nhất phạm vi, người hỗ trợ và mốc thống kê toàn bộ. Không coi 1000 file là cam kết ngày 11/12. |
+| 12/12 20:00 | Trinh + cả nhóm | Sơ đồ interface, checklist tích hợp và khung demo; Dương tiếp tục thống kê theo phạm vi đã thống nhất. |
+| 13/12 20:00 | Huy + chủ mảng | Proposal v0 B1/B2/B4/B5/B6; B3 chỉ có kết quả thật. |
+| 14–15/12 20:00 | Cả nhóm | Review chéo, chốt proposal v1, nguồn và câu hỏi còn mở. |
+| 17/12 20:00 | Huy + Huyền | Kiểm hồ sơ, thông tin và điều kiện; bản dự kiến nộp. |
+| 18/12 18:00 | Cả nhóm | Duyệt hồ sơ, ghi rõ ai còn chờ. |
+| 19/12 18:00 | Huy; Trinh kiểm | Hạn nội bộ nộp form chính thức, lưu biên nhận; hạn BTC ghi 20/12, giờ đóng chưa xác nhận. |
+| 21–22/12 | Huy + Trinh | Kiểm kết quả sơ loại và hướng dẫn chính thức, điều chỉnh lịch/điều kiện. |
+| 23/12 20:00 | Cả nhóm | Hoàn tất thiết kế, contract, phương án dự phòng và runbook. |
+| 24/12 20:00 | Trinh + Huy | Checklist thiết bị, repo, AI/giấy phép, nộp bài. |
+| 25/12 18:00 | Cả nhóm | Diễn tập pitch/Q&A; chốt người trực, bàn giao và phương án xử lý sự cố. |
+
+Trong khi chờ BTC: đọc tài liệu, soạn proposal, thiết kế thuật toán/validator, phân tích mẫu bằng phương pháp phù hợp và chuẩn bị quy trình. Điều 9.1–9.2 về mã viết trước còn mâu thuẫn: chưa đưa mã chuẩn bị trước vào bài dự thi; việc viết solver, verifier hoặc harness chuẩn bị trước còn chờ BTC xác nhận. Mọi kết quả, hạn giờ thi và quy tắc chấm chưa được BTC trả lời phải đánh dấu chưa xác minh.
+
 ## Đích đến
 
 **Đến 19/12/2026 18:00:** Huy nộp bộ hồ sơ đăng ký chính thức đã được nhóm duyệt. Đây là hạn sớm do đội tự đặt, trước hạn BTC 20/12 (chưa rõ giờ đóng), để còn xử lý lỗi form; lưu biên nhận và bản cuối ở nơi riêng.
