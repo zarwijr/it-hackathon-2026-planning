@@ -8,6 +8,12 @@ Kế hoạch có ngày giờ, đầu ra từng người, runbook ngày thi và m
 
 Đăng ký hợp lệ, hoàn thiện proposal đúng mẫu, chuẩn bị một cách giải có thể tạo bố trí hợp lệ trong giới hạn thời gian, rồi trình bày được kết quả và phần việc do đội tự thực hiện. Ưu tiên theo thứ tự: **đúng thể lệ → luôn có lời giải hợp lệ → tăng số bộ → benchmark ổn định → demo và thuyết trình**.
 
+## Phản hồi BTC ngày 08/12
+
+BTC mời dự buổi giải mã đề và hỏi đáp online lúc **20:30–22:00 ngày 10/12**, qua Google Meet. [Email BTC](https://mail.google.com/mail/u/?authuser=huyle03pk%40gmail.com#all/1a253a5773ccdc23) · [Form Q&A](https://forms.gle/LnkmeRrSVPiXo1fC9) · [Thông báo BTC](https://www.facebook.com/share/p/1FrvdsLDnr/). Email chưa giải đáp từng câu. Chưa xác nhận Huy đã đăng ký. Chi tiết và câu hỏi ưu tiên ở ROADMAP và Issue #5.
+
+Form đăng ký cuộc thi từ bài đăng BTC là https://bit.ly/DKITHackathon2026. Trình duyệt hiện tại chuyển tới đăng nhập Google nên chưa đọc được nội dung form hay xác minh kênh nộp sản phẩm.
+
 ## Khung S1 để nhóm điền
 
 | Mục | Người cung cấp | Nội dung cần bàn giao |
@@ -76,9 +82,9 @@ Kế hoạch có ngày giờ, đầu ra từng người, runbook ngày thi và m
 
 ## Trạng thái hỏi BTC (07/12/2026, giờ Việt Nam)
 
-Huy (R1) đã gửi email lúc 18:53 tới địa chỉ BTC ghi trong Điều 2 và Điều 36 của Thể lệ: [mở email](https://mail.google.com/mail/u/?authuser=huyle03pk%40gmail.com#all/1a2505a69286d4f3). Trạng thái: **đang chờ phản hồi bằng văn bản**.
+Huy (R1) đã gửi email lúc 18:53 tới địa chỉ BTC ghi trong Điều 2 và Điều 36 của Thể lệ: [mở email](https://mail.google.com/mail/u/?authuser=huyle03pk%40gmail.com#all/1a2505a69286d4f3). Trạng thái cập nhật 09/12: **BTC đã trả lời ngày 08/12 và mời dự Q&A 10/12; các câu chi tiết còn chờ giải đáp**.
 
-Email hỏi 8 điểm: giờ đóng đăng ký; mốc 24/26 giờ, khóa code/tag và hạn nộp; quy tắc mã/công cụ chuẩn bị trước; cách kết hợp leaderboard WA/runtime với thang 100 điểm; sơ loại tối đa [30] so với 10 đội chung kết; các trường ngày sinh/giới tính/địa chỉ ở Mẫu S1; môi trường/chấm 2 phút/checker; phiên bản đề và giới hạn tập test ẩn. Không gửi dữ liệu cá nhân thành viên. Bản tài liệu cập nhật tối 07/12 đã làm rõ giờ đóng form, số suất và cơ chế 24+ giờ. Các mục còn mở được theo dõi ở [Issue #5](https://github.com/zarwijr/it-hackathon-2026-planning/issues/5).
+Email đã gửi hỏi 8 điểm: giờ đóng đăng ký; mốc 24/26 giờ, khóa code/tag và hạn nộp; quy tắc mã/công cụ chuẩn bị trước; cách kết hợp leaderboard WA/runtime với thang 100 điểm; sơ loại tối đa [30] so với 10 đội chung kết; các trường ngày sinh/giới tính/địa chỉ ở Mẫu S1; môi trường/chấm 2 phút/checker; phiên bản đề và giới hạn tập test ẩn. Không gửi dữ liệu cá nhân thành viên. Bản tài liệu cập nhật tối 07/12 đã làm rõ giờ đóng form, số suất và cơ chế 24+ giờ. Các mục còn mở được theo dõi ở [Issue #5](https://github.com/zarwijr/it-hackathon-2026-planning/issues/5).
 
 ## Rà soát độ cân bằng và vai trò đề xuất (07/12/2026)
 
