@@ -26,7 +26,7 @@ Bennell và Oliveira giải thích các mô hình hình học gồm raster, tín
 |---|---|---|
 | **08/12, 20:00** | Huy, Huyền, Trúc, Trinh | Chốt phạm vi bản vòng loại và nơi giữ mã riêng của nhóm. Huy rà form và lập khung S1. Mỗi người xác nhận đầu ra và giờ bàn giao. |
 | **09/12, 20:00** | Huyền + Trúc + Trinh | Chốt schema v0, ví dụ input/output, quy ước tọa độ và lỗi. Trúc mô tả baseline, Trinh ráp đường đi đọc/ghi JSON và lệnh chạy mẫu. |
-| **10/12, 20:00** | Huyền + Trúc + Trinh; Dương bắt đầu buổi tối | Ghép lần đầu input → đặt mảnh → kiểm → xuất JSON. Dương xem dữ liệu công khai và chốt cách lấy ca mẫu, nguồn/version và cách ghi kết quả. |
+| **10/12, 20:00** | Huyền + Trúc + Trinh; Dương bắt đầu buổi tối | Mục tiêu ghép lần đầu input → đặt mảnh → kiểm → xuất JSON. Dương xem dữ liệu công khai và chốt cách lấy ca mẫu. Từ **20:30–22:00** có Q&A BTC; mỗi người tự xác nhận tham gia và điều chỉnh giờ bàn giao nếu vướng. |
 | **12/12, 18:00** | Trinh tích hợp, Huyền kiểm, Trúc sửa | **Bản mốc 1** có ít nhất một bộ hợp lệ trên ca dễ, luồng đầu cuối chạy được và có log kèm phiên bản. Dương cùng Huyền bổ sung ca khó. Nếu chưa đạt, dồn lực sửa lỗi luồng chính và hoãn tối ưu. |
 | **13/12, 20:00** | Dương + Huyền + Trúc; Huy ghép S1 | Khóa bộ ca phát triển và bộ ca đối chứng. Chạy baseline, ghi validity, số bộ, WA và thời gian. Proposal v0 ghi kết quả có bằng chứng. Mẫu 100 file chỉ mở rộng khi việc đó giúp quyết định; thống kê đủ 1.000 file là phần bổ sung. |
 | **14–15/12, 20:00** | Trúc cải thiện; Dương đo; Huyền review | Thử biến thể có một thay đổi chính mỗi lần. **15/12** chọn phiên bản theo số liệu, giữ fallback và khóa tính năng. Huy cập nhật S1 theo phiên bản được chọn. |
@@ -57,6 +57,22 @@ Khối lượng đi theo rủi ro và phụ thuộc. Nếu một việc chặn b
 - **T0 đến T0+1 giờ** mở repo theo hướng dẫn BTC, tái lập phiên bản được phép kế thừa và chốt tiêu chí cho phần mới. **T0+5 giờ** có bản đầu tiên chạy từ đầu đến cuối đáp ứng lõi yêu cầu mới. **T0+12 giờ** so trước/sau trên cùng bộ ca, giữ phương án ổn định. R1 theo dõi lịch, R2 kiểm đúng, R3 phát triển, R4 đo, R5 tích hợp. Phân ca và bàn giao để duy trì tối thiểu một thành viên ở khu vực thi theo thể lệ.
 - **T_end−4 giờ** khóa tính năng. **T_end−2 giờ** có gói sẵn sàng nộp: repo và quyền đọc, README, tag theo hướng dẫn, slide tối đa 12 trang, video tối đa 3 phút, khai báo AI và thư viện. **T_end−1 giờ** kiểm lại quyền truy cập, lệnh chạy, số liệu và form. Lên ngân sách theo 24 giờ cơ sở. Điều 8 ghi lịch dự kiến 09:00 ngày 26/12 đến 11:00 ngày 27/12, nộp trước 11:15. Điều 9.6 giao BTC công bố giờ cộng thêm. Dùng giờ chính thức khi được thông báo.
 
+## BTC đã phản hồi — Q&A 10/12
+
+Ngày 08/12 lúc 10:14 (giờ Việt Nam), BTC trả lời email của Huy và mời nhóm tham dự buổi giải mã đề/Q&A. Buổi họp online qua Google Meet, **20:30–22:00 ngày 10/12/2026**. [Email BTC](https://mail.google.com/mail/u/?authuser=huyle03pk%40gmail.com#all/1a253a5773ccdc23) · [Thông báo](https://www.facebook.com/share/p/1FrvdsLDnr/) · [Form đăng ký và gửi câu hỏi](https://forms.gle/LnkmeRrSVPiXo1fC9).
+
+Email chuyển các câu hỏi sang buổi Q&A, chưa giải đáp từng vấn đề. Chưa có xác nhận Huy đăng ký hoặc tham dự. Form yêu cầu họ tên, MSSV, trường, điện thoại, email và câu hỏi. Huyền đã gửi thông báo Q&A trong nhóm Zalo ngày 08/12; ngày 09/12 đã cập nhật nhóm về phản hồi và hỏi ai tham dự được.
+
+Câu hỏi ưu tiên chuẩn bị trước Q&A:
+1. Nộp sản phẩm vòng loại bằng kênh nào, định dạng gì, có hạn riêng ngoài hạn đăng ký 20/12 23:59 không?
+2. Cụ thể cách mang sản phẩm vòng loại vào repository chung kết, phạm vi được khai báo mã cũ, và phần phát triển thêm được đánh giá như thế nào theo Điều 9.1–9.2?
+3. Môi trường chấm, ngôn ngữ, cách chạy, bộ nhớ và cách đo giới hạn 2 phút; checker chính thức và dữ liệu ẩn.
+4. Quan hệ giữa kết quả WA/runtime và thang điểm BGK; giờ khóa code/tag và giờ nộp chính thức.
+5. Trường ngày sinh, giới tính, địa chỉ trong S1 có bắt buộc không và xem thông báo dữ liệu ở đâu?
+6. Đối tượng: bài đăng mở form và form Q&A có chỗ ghi TP.HCM, còn Điều 5 và một số chỗ trên bài đăng ghi toàn quốc. BTC xác nhận điều kiện áp dụng cho đội liên trường nếu có thành viên ngoài TP.HCM.
+
+Trang mở đăng ký đội dẫn tới [form đăng ký cuộc thi](https://bit.ly/DKITHackathon2026). Form yêu cầu đăng nhập Google trong trình duyệt hiện tại, vì vậy chưa xem được các trường bên trong và chưa xác nhận cách nộp sản phẩm. Đây là form cuộc thi riêng với form Q&A.
+
 ## Các câu hỏi còn mở
 
-Chuỗi email ngày 07/12 chưa có phản hồi khi kiểm tra 08/12. Tài liệu mới đã ghi giờ đóng đăng ký, tối đa 10 suất và cơ chế 24+ giờ. Cần chốt trên form/thông báo hoặc với BTC: định dạng và kênh nộp sản phẩm vòng loại, cách đưa bản vòng loại sang repo chung kết và khai báo theo Điều 9, yêu cầu phát triển thêm, mốc khóa/nộp chính thức, môi trường chạy, cách tính giải từ bảng WA và rubric 100 điểm, trường bổ sung trong S1 và các chi tiết dataset/test. [Issue #5](https://github.com/zarwijr/it-hackathon-2026-planning/issues/5)
+BTC đã trả lời ngày 08/12 và chuyển câu hỏi tới buổi Q&A ngày 10/12. Tài liệu mới đã ghi giờ đóng đăng ký, tối đa 10 suất và cơ chế 24+ giờ. Cần chốt trên form/thông báo hoặc với BTC: định dạng và kênh nộp sản phẩm vòng loại, cách đưa bản vòng loại sang repo chung kết và khai báo theo Điều 9, yêu cầu phát triển thêm, mốc khóa/nộp chính thức, môi trường chạy, cách tính giải từ bảng WA và rubric 100 điểm, trường bổ sung trong S1 và các chi tiết dataset/test. [Issue #5](https://github.com/zarwijr/it-hackathon-2026-planning/issues/5)
