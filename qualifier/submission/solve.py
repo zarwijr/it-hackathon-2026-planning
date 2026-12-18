@@ -723,15 +723,29 @@ def solve(inp, time_limit=100.0, seed=0, verbose=False, workers=None, right_angl
 
     if workers <= 1:
         while time.time() < stop and best_n() < prob.ub:
-            kind, cfg = next(tasks)
+            nxt = next(tasks, None)
+            if nxt is None:
+                break
+            kind, cfg = nxt
             ts = time.time()
-            n, out = run_task(prob, kind, cfg, int(rng.integers(1 << 30)), stop, log)
+            try:
+                n, out = run_task(prob, kind, cfg, int(rng.integers(1 << 30)), stop, log)
+            except Exception as e:             # a failed variant never kills the run
+                if log:
+                    log(f"  variant error: {e!r}")
+                continue
             report(n, kind, cfg, time.time() - ts)
             if out is not None:
                 results.append((n, out))
     else:
         import multiprocessing as mp
-        pool = mp.get_context("spawn").Pool(workers, initializer=_winit, initargs=(inp,))
+        try:
+            pool = mp.get_context("spawn").Pool(workers, initializer=_winit, initargs=(inp,))
+        except Exception as e:     # restricted sandbox / broken pool: fall back to one worker
+            if log:
+                log(f"  pool unavailable ({e!r}); falling back to a single worker")
+            return solve(inp, max(0.0, time_limit - (time.time() - t0)), seed, verbose, 1,
+                         right_angles)
         try:
             pending = []
             while True:
@@ -798,7 +812,12 @@ def main():
                     help="only 0/90/180/270 deg rotations (what the website importer accepts)")
     a = ap.parse_args()
     inp = json.load(open(a.input, encoding="utf-8"))
-    out = solve(inp, a.time, a.seed, a.verbose, a.workers, a.right_angles)
+    try:
+        out = solve(inp, a.time, a.seed, a.verbose, a.workers, a.right_angles)
+    except Exception:          # empty placements is a valid output; never leave no file
+        import traceback
+        traceback.print_exc()
+        out = {"placements": []}
     with open(a.output, "w", encoding="utf-8") as f:
         # json writes floats with repr() = shortest round-trip form (full double precision)
         json.dump(out, f, separators=(",", ":"))
