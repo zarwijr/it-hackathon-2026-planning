@@ -2,7 +2,8 @@
 """Generate docs/demo.html (offline, standalone) from a real input/output pair.
 
 Usage (from anywhere):
-    python3 docs/build_demo.py                       # defaults: set_000003
+    python3 docs/build_demo.py                       # set_000003; uses ../data/train + out/ if both exist,
+                                                     # otherwise examples/set_000003.{input,output}.json
     python3 docs/build_demo.py INPUT.json OUTPUT.json [-o docs/demo.html] [--decimals 2]
 
 The embedded data is produced programmatically (no hand-typed coordinates).
@@ -19,8 +20,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-DEF_IN = PROJECT.parent / "data" / "train" / "set_000003.json"
-DEF_OUT = PROJECT / "out" / "set_000003.json"
+EX_IN = PROJECT / "examples" / "set_000003.input.json"
+EX_OUT = PROJECT / "examples" / "set_000003.output.json"
+EXT_IN = PROJECT.parent / "data" / "train" / "set_000003.json"
+EXT_OUT = PROJECT / "out" / "set_000003.json"
+# Prefer the external pair only when both files exist; otherwise use the bundled
+# public sample in examples/ (identical copies), so the demo is reproducible anywhere.
+if EXT_IN.is_file() and EXT_OUT.is_file():
+    DEF_IN, DEF_OUT = EXT_IN, EXT_OUT
+else:
+    DEF_IN, DEF_OUT = EX_IN, EX_OUT
 
 
 def area(vs):
@@ -66,7 +75,9 @@ def main():
     inp = json.loads(Path(a.input).read_text())
     out = json.loads(Path(a.output).read_text())
     data = build_payload(inp, out, a.decimals)
-    label = Path(a.output).name + " + " + Path(a.input).name
+    # same label whether the pair comes from examples/ (*.input.json / *.output.json) or from data/out
+    norm = lambda n: n.replace(".input.json", ".json").replace(".output.json", ".json")
+    label = norm(Path(a.output).name) + " + " + norm(Path(a.input).name)
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     html = (TEMPLATE.replace("__DATA__", blob)
             .replace("__LABEL__", label.replace("<", "").replace(">", "")))
