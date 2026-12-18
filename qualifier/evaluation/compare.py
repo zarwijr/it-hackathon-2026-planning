@@ -16,7 +16,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, SUBMISSION, train_files  # noqa: E402
+from common import ROOT, SUBMISSION, default_train_dir, train_files  # noqa: E402
 from submission.validator import validate  # noqa: E402
 
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
@@ -68,7 +68,12 @@ def main(argv=None):
         "solver": None,
     }
     rows, tot = [], {k: dict(n=0, WA=0.0, bad=0) for k in solvers}
-    for f in train_files(a.train, a.limit):
+    files = train_files(a.train, a.limit)
+    if not files:
+        print(f"error: no set_*.json benchmark files found in {a.train or default_train_dir()}",
+              file=sys.stderr)
+        return 2
+    for f in files:
         name = os.path.basename(f)[:-5]
         for sname in solvers:
             out = os.path.join(a.out, f"{name}.{sname}.json")
