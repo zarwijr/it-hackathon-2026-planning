@@ -24,7 +24,7 @@ import sys
 
 import numpy as np
 from shapely import STRtree
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Point, Polygon, box
 
 EPS = 1e-6
 GAP = 1.0
@@ -159,8 +159,10 @@ def _pair_distance(g1, r1, g2, r2):
 
 
 def _check_gaps(geoms, radii, err):
-    # search area: inflate circles by their radius so the tree sees the real disc
-    search = [g if r is None else g.buffer(r + 1.0) for g, r in zip(geoms, radii)]
+    # search area: circles use a bounding box (a superset of the disc, unlike a buffered
+    # inscribed polygon) so no candidate pair within the gap can be missed
+    search = [g if r is None else box(g.x - r - 1.0, g.y - r - 1.0, g.x + r + 1.0, g.y + r + 1.0)
+              for g, r in zip(geoms, radii)]
     tree = STRtree(search)
     a_idx, b_idx = tree.query(search, predicate="dwithin", distance=GAP + 0.01)
     min_gap = math.inf
@@ -171,7 +173,7 @@ def _check_gaps(geoms, radii, err):
         min_gap = min(min_gap, d)
         if d < GAP - EPS:
             err(f"pieces #{a} and #{b}: distance {max(d, 0.0):.9f} mm < {GAP} mm")
-    return min_gap
+    return min_gap if math.isfinite(min_gap) else None   # None keeps the JSON standard
 
 
 def _result(valid, n, L, W, A_set, errors):
