@@ -1,0 +1,35 @@
+{
+  "configuration": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "cpu_count": 3,
+    "affinity": 3,
+    "time": 18,
+    "timeout": 25,
+    "workers": 2,
+    "seed": 0
+  },
+  "groups": {
+    "baseline": {
+      "cases": 100,
+      "valid": 100,
+      "n": 876,
+      "WA_mm2": 537866701,
+      "wall_mean_s": 0.1,
+      "wall_max_s": 0.1
+    },
+    "solver": {
+      "cases": 100,
+      "valid": 100,
+      "n": 1567,
+      "WA_mm2": 263315480,
+      "wall_mean_s": 13.259,
+      "wall_max_s": 13.3
+    }
+  },
+  "comparison": {
+    "n_better": 100,
+    "WA_better": 100
+  }
+}
