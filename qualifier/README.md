@@ -141,7 +141,8 @@ phần đuôi dùng BLF đơn giản nên cuối tấm vải thường chưa dù
 | `evaluation/evaluation.ipynb` | notebook đánh giá |
 | `tests/` | test hồi quy, CLI, demo, validator (`python run.py test`) |
 | `examples/` | cặp input/output mẫu `set_000003` |
-| `docs/` | `DE_TAI.md`, `THU_NGHIEM.md`, `THUYET_TRINH.md`, `build_demo.py`, `demo.html` |
-| `out/` | kết quả gốc của nhóm (không bị chương trình sửa) |
+| `docs/` | Đề tài, thử nghiệm, thuyết trình, kiểm kê AI và nguồn mã, demo |
+| `evidence/` | CSV, tóm tắt, cấu hình và kết quả kiểm tra của benchmark |
+| `out/` | kết quả gốc tùy chọn trên máy làm việc; không đi kèm kho planning |
 | `final/` | chỗ dành cho mã vòng chung kết |
 | `runs/` | kết quả sinh mới (gitignore) |
