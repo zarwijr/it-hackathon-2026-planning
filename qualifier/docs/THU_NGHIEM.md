@@ -1,6 +1,6 @@
 # Thử nghiệm và bằng chứng
 
-Mục đích: ghi rõ cái gì **đã kiểm chứng**, cái gì **chưa**, và cách tái lập. Mọi số trong mục 1 được tính trực tiếp từ `runs/extended/compare.csv`; không có số nào là ước đoán.
+Mục đích: ghi rõ cái gì **đã kiểm chứng**, cái gì **chưa**, và cách tái lập. Các số của benchmark 20 case được tính trực tiếp từ `runs/extended/compare.csv`; các số của 100 case lấy từ `evidence/summary-100.json`, `evidence/compare-100.csv`, `evidence/replay-100.json`; không có số nào là ước đoán.
 
 ## 1. Benchmark 20 case có thể tái lập (bằng chứng hiện tại)
 
@@ -20,7 +20,7 @@ Nguồn: `runs/extended/compare.csv` (40 dòng = 20 case `set_000000`…`set_000
 
 So sánh từng case: solver có n lớn hơn baseline ở **20/20** case và WA nhỏ hơn ở **20/20** (WA lớn nhất của solver 3 353 235 < WA nhỏ nhất của baseline 4 205 024).
 
-Phạm vi kết luận: đây là **20 case đầu** của tập train, không phải kết quả trên toàn bộ 100 case. Không ngoại suy sang 100 case hay sang tập chấm ẩn.
+Phạm vi kết luận của bảng này: đây là **20 case đầu** của tập train. Kết quả 100 case nằm ở mục "Chạy 100 case" bên dưới và là lần chạy riêng. Không ngoại suy sang tập chấm ẩn.
 
 ### Phạm vi của validator
 
@@ -43,9 +43,37 @@ python run.py test        # unit test validator, CLI, regression end-to-end
 
 `--train` có thể thay bằng biến môi trường `ITH_TRAIN`; nếu bỏ cả hai, `bench` tự tìm `data/repo/train` trong project rồi `../data/train`. Chạy lại trên máy/cấu hình khác có thể cho thời gian và kết quả lệch.
 
-### Chạy 100 case (`full100`): **đang chạy, chưa có kết quả**
+### Chạy 100 case (`full100`): **đã hoàn tất** (bằng chứng tách biệt với benchmark 20 case ở trên)
 
-Lần chạy 100 case (`python run.py bench --train ../data/train --limit 100 --time 18 --timeout 25 --workers 2 --seed 0 --out runs/full100`, thư mục `runs/full100`) vẫn đang diễn ra tại thời điểm viết; `compare.csv` của nó chưa được ghi. Chưa có số liệu hoàn tất nào để công bố: **không** tuyên bố hiệu suất, tỉ lệ hợp lệ hay thời gian trung bình cho 100 case dựa trên lần chạy này. Cập nhật mục này sau khi chạy xong và đã kiểm tra bằng validator.
+Lần chạy 100 case (`python run.py bench --train ../data/train --limit 100 --time 18 --timeout 25 --workers 2 --seed 0 --out runs/full100`) đã xong. Bằng chứng nằm trong thư mục `evidence/`: `summary-100.json`, `compare-100.csv` (200 dòng = 100 case × {baseline, solver}), `replay-100.json`, `candidate-smoke-3.csv`. Đây là số liệu **riêng** của 100 case, không thay thế và không trộn với bảng 20 case ở trên.
+
+**Cấu hình** (từ `summary-100.json`): Python 3.14.4, numpy 2.5.5, shapely 2.2.0, `cpu_count` = 3, `affinity` = 3, `--time 18`, `--timeout 25`, `--workers 2`, `--seed 0`.
+
+| Chỉ số (100 case) | Baseline | Solver | Ghi chú |
+|---|---|---|---|
+| `valid = True` | 100/100 | 100/100 | |
+| Tổng số bộ (n) | 876 | 1 567 | n TB / case: 8,76 → 15,67 (+78,9 %) |
+| Tổng WA (mm²) | 537 866 701 | 263 315 480 | −51,04 % |
+| WA trung bình / case (mm²) | ≈ 5 378 667 | ≈ 2 633 155 | |
+| Thời gian chạy TB / case | 0,1 s | 13,259 s | `wall_mean_s` |
+| Thời gian chạy lớn nhất | 0,1 s | 13,3 s | `wall_max_s` |
+
+So sánh từng case (`comparison`): solver có n lớn hơn baseline ở **100/100** case (`n_better` = 100) và WA nhỏ hơn ở **100/100** (`WA_better` = 100).
+
+**Làm tròn:** `WA_mm2` trong `summary-100.json` là tổng của các giá trị `WA_mm2` **đã làm tròn theo từng dòng** trong `compare-100.csv`, không phải tổng của WA chính xác chưa làm tròn. Tổng chính xác có thể lệch nhẹ so với các số trên; mọi phần trăm ở đây được tính từ các tổng đã làm tròn đó.
+
+**Kiểm tra lại bằng validator (replay):** `replay-100.json` ghi 100 output baseline + 100 output solver (tổng **200**), `mismatches` = `[]` (**0 sai lệch**) so với các giá trị trong CSV, thời gian replay ≈ 5,4 s. Replay dùng validator của ứng viên (`submission/validator.py`), **không phải trình chấm chính thức** của ban tổ chức.
+
+**Quan trọng về phiên bản solver:** 200 output của `full100` do solver **gốc** sinh ra, **trước** các bản sửa độ bền (robustness fixes). Validator của ứng viên (phiên bản sau sửa) đã replay lại cả 200 output này. Do đó kết quả 100 case phản ánh solver trước khi sửa; **chưa** chạy lại toàn bộ 100 case với solver sau khi sửa. Với bản sau sửa chỉ có smoke test 3 case (`candidate-smoke-3.csv`): `set_000000`–`set_000002`, 6 dòng đều `valid = True`, n và WA của solver trùng khớp với `compare-100.csv` ở 3 case này (n = 28, 19, 25); thời gian solver 7,0–7,3 s (tham số của smoke test không được ghi lại trong file, nên không so sánh với 13,3 s). 3 case không đủ để kết luận về 100 case.
+
+### Bảng bằng chứng (tóm tắt)
+
+| Bằng chứng | File | Phạm vi | Giới hạn |
+|---|---|---|---|
+| Benchmark 20 case | `runs/extended/compare.csv` | 20 case × 2 | Chỉ 20 case đầu |
+| Benchmark 100 case | `evidence/summary-100.json`, `evidence/compare-100.csv` | 100 case × 2 | Solver gốc, trước sửa độ bền; WA là tổng đã làm tròn từng dòng |
+| Replay validator | `evidence/replay-100.json` | 200 output, 0 sai lệch | Validator của đội, không phải trình chấm chính thức |
+| Smoke test ứng viên | `evidence/candidate-smoke-3.csv` | 3 case × 2 | Chỉ 3 case; không thay thế chạy lại 100 case |
 
 ## 2. Số liệu lịch sử (giữ nguyên, **chưa tái lập**)
 
@@ -64,10 +92,10 @@ Cột của `summary_all.csv`: `file, valid, failed, n, UB, pieces, cloth_mm2, u
 
 ## 3. Hạn chế và việc còn thiếu (ưu tiên)
 
-1. Hoàn tất `full100`, rồi validate lại toàn bộ 100 output với input thô tương ứng, ghi lại log.
-2. Ghi cấu hình máy (CPU, số lõi) và phiên bản Python/shapely/numpy (tham số lần chạy 20 case đã ghi ở mục 1); số lõi ảnh hưởng thời gian.
-3. Baseline mới chạy trên 20 case đầu; so sánh trước/sau trên 100 case phụ thuộc vào `full100` và một lượt baseline tương ứng.
-4. Kiểm tra với trình chấm của website cho các case dùng xoay tự do (README mô tả khác biệt).
+1. `full100` đã hoàn tất và 200 output đã được replay (0 sai lệch), nhưng output do solver **gốc, trước các bản sửa độ bền** sinh ra. Còn thiếu: chạy lại 100 case với solver sau sửa (hiện chỉ có smoke test 3 case) và so với `full100`.
+2. Cấu hình `full100` đã ghi (Python 3.14.4, numpy 2.5.5, shapely 2.2.0, 3 CPU); lần chạy 20 case thì CSV không ghi cấu hình máy. Số lõi ảnh hưởng thời gian, nên thời gian trên máy khác có thể lệch.
+3. Baseline đã chạy trên cả 100 case của `full100`; bảng 20 case và bảng 100 case là hai lần chạy riêng, không gộp số.
+4. Mọi kiểm tra hiện có dùng validator của đội, **không phải trình chấm chính thức**. Chưa đối chiếu với trình chấm của website cho các case dùng xoay tự do (README mô tả khác biệt).
 5. Kịch bản rollback: nếu solver mới kém hoặc lỗi, quay về bản đã có hiệu suất/hợp lệ đã đo.
 
 ## 4. Ngưỡng chấp nhận trước khi nộp
