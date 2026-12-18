@@ -1,0 +1,15 @@
+# Python >= 3.10. Đã chạy thử với Python 3.14, numpy 2.4.6, scipy 1.18.0, shapely 2.2.0,
+# matplotlib 3.11.0, ipykernel 6.31.0, notebook 7.5.7.
+# Cài: pip install -r requirements.txt
+
+# --- solver + validator (submission/) ---
+numpy>=1.24
+scipy>=1.10          # FFT (scipy.fft) trong solve.py
+shapely>=2.1         # STRtree.query(predicate="dwithin") cần shapely 2.1 trở lên
+
+# --- vẽ layout (evaluation/render.py, notebook) ---
+matplotlib>=3.7
+
+# --- chạy evaluation/evaluation.ipynb ---
+ipykernel>=6.0       # kernel cho Jupyter / VS Code
+notebook>=7.0        # mở notebook ngoài IDE: jupyter notebook
