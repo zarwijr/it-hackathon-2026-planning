@@ -222,6 +222,10 @@ class CliAndDemo(unittest.TestCase):
         demo = os.path.join(ROOT, "docs", "demo.html")
         inp = os.path.join(os.path.dirname(ROOT), "data", "train", "set_000003.json")
         out = os.path.join(ROOT, "out", "set_000003.json")
+        if not (os.path.isfile(inp) and os.path.isfile(out)):
+            # same fallback as docs/build_demo.py: bundled examples/ pair
+            inp = os.path.join(ROOT, "examples", "set_000003.input.json")
+            out = os.path.join(ROOT, "examples", "set_000003.output.json")
         if not all(os.path.exists(f) for f in (demo, inp, out)):
             self.skipTest("default demo inputs not present")
         d = self.embedded(demo)
