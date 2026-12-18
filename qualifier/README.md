@@ -8,16 +8,16 @@ số bộ đầy đủ n lớn nhất; chỉ xoay + tịnh tiến (không lật)
 Mã gốc: <https://github.com/anhduong77/Garment-Pattern-Nesting>, commit `988c8b5` ("init prj").
 Nhánh này (`codex/qualifier-integration`) xây tiếp trên commit đó: thêm `run.py`, `evaluation/common.py`,
 `evaluation/compare.py`, `tests/`, `docs/`, `examples/`, `final/` và chỉnh `evaluation/pipeline.py`,
-`evaluation/render.py`, `evaluation/run_bench.py`, `submission/validator.py`.
+`evaluation/render.py`, `evaluation/run_bench.py`, `submission/solve.py`, `submission/validator.py`.
 Dữ liệu huấn luyện thuộc bộ đề của cuộc thi, lấy từ <https://github.com/miqua2308/ITHackathon.git>.
 
 ## 1. Cài đặt
 
-Yêu cầu Python >= 3.10.
+Yêu cầu Python >= 3.10. Kho planning là kho riêng, cần được cấp quyền truy cập. Mã gốc công khai được ghi ở mục Nguồn gốc.
 
 ```bash
-git clone https://github.com/anhduong77/Garment-Pattern-Nesting.git project
-cd project
+git clone --branch codex/qualifier-integration https://github.com/zarwijr/it-hackathon-2026-planning.git planning
+cd planning/qualifier
 python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt      # numpy, scipy, shapely>=2.1, matplotlib (+ ipykernel, notebook cho notebook)
@@ -25,26 +25,26 @@ pip install -r requirements.txt      # numpy, scipy, shapely>=2.1, matplotlib (+
 
 ### Dữ liệu huấn luyện
 
-Clone repo dữ liệu thành thư mục anh em (sibling) tên `data`, cạnh thư mục `project`:
+Clone repo dữ liệu thành thư mục anh em `data` cạnh `qualifier` trong `planning`:
 
 ```bash
-cd ..                                                    # thư mục cha của project
+cd ..                                                    # thư mục planning
 git clone https://github.com/miqua2308/ITHackathon.git data
 ls data/train | head                                     # kỳ vọng thấy set_*.json
-cd project
+cd qualifier
 ```
 
 Cấu trúc kỳ vọng:
 
 ```
 <thư mục cha>/
-├── project/      # repo này
+├── qualifier/    # thư mục trong repo planning
 └── data/
     └── train/set_*.json
 ```
 
 Nếu đặt ở chỗ khác, dùng `--train DIR` (với `bench`) hoặc biến môi trường `ITH_TRAIN=DIR`.
-Thứ tự tìm mặc định: `$ITH_TRAIN`, `project/data/repo/train`, `../data/train`.
+Thứ tự tìm mặc định: `$ITH_TRAIN`, `data/repo/train` trong thư mục dự án, `../data/train`.
 Các lệnh `solve`, `check`, `render`, `test` và demo không cần bộ dữ liệu này: có sẵn mẫu trong `examples/`.
 
 ## 2. Các lệnh (`run.py`)
