@@ -1,10 +1,10 @@
 # Thử nghiệm và bằng chứng
 
-Mục đích: ghi rõ cái gì **đã kiểm chứng**, cái gì **chưa**, và cách tái lập. Các số của benchmark 20 case được tính trực tiếp từ `runs/extended/compare.csv`; các số của 100 case lấy từ `evidence/summary-100.json`, `evidence/compare-100.csv`, `evidence/replay-100.json`; không có số nào là ước đoán.
+Mục đích: ghi rõ cái gì **đã kiểm chứng**, cái gì **chưa**, và cách tái lập. Các số của benchmark 20 case được tính trực tiếp từ `evidence/compare-20.csv` (bản đi kèm trong repo; thư mục `runs/extended` không còn trong cây hiện tại). Có **hai lần chạy 100 case** được phân biệt rõ: lần chạy **cũ** (solver gốc, trước sửa độ bền) lấy từ `evidence/summary-100.json`, `evidence/compare-100.csv`, `evidence/replay-100.json`; lần chạy **hiện tại** (solver đã sửa độ bền) lấy từ `evidence/summary-final100.json`, `evidence/compare-final100.csv`, `evidence/replay-final100.json`. Không có số nào là ước đoán.
 
 ## 1. Benchmark 20 case có thể tái lập (bằng chứng hiện tại)
 
-Nguồn: `runs/extended/compare.csv` (40 dòng = 20 case `set_000000`…`set_000019` × {baseline, solver}), sinh bởi `evaluation/compare.py` (`python run.py bench`). Cùng input, cùng seed, mỗi file có timeout riêng; output sai/lỗi/quá giờ được tính là n = 0, WA = L·W. Cột `WA_mm2` = L·W − n·A_set (diện tích vải lãng phí, **càng nhỏ càng tốt**).
+Nguồn: `evidence/compare-20.csv` (40 dòng = 20 case `set_000000`…`set_000019` × {baseline, solver}), sinh bởi `evaluation/compare.py` (`python run.py bench`). Cùng input, cùng seed, mỗi file có timeout riêng; output sai/lỗi/quá giờ được tính là n = 0, WA = L·W. Cột `WA_mm2` = L·W − n·A_set (diện tích vải lãng phí, **càng nhỏ càng tốt**).
 
 ### Tổng hợp theo solver (tính từ CSV)
 
@@ -20,7 +20,7 @@ Nguồn: `runs/extended/compare.csv` (40 dòng = 20 case `set_000000`…`set_000
 
 So sánh từng case: solver có n lớn hơn baseline ở **20/20** case và WA nhỏ hơn ở **20/20** (WA lớn nhất của solver 3 353 235 < WA nhỏ nhất của baseline 4 205 024).
 
-Phạm vi kết luận của bảng này: đây là **20 case đầu** của tập train. Kết quả 100 case nằm ở mục "Chạy 100 case" bên dưới và là lần chạy riêng. Không ngoại suy sang tập chấm ẩn.
+Phạm vi kết luận của bảng này: đây là **20 case đầu** của tập train, do solver ở thời điểm chạy đó sinh ra (CSV không ghi phiên bản solver nên không khẳng định là bản trước hay sau sửa độ bền). Kết quả 100 case nằm ở mục "Chạy 100 case" bên dưới và là các lần chạy riêng. Không ngoại suy sang tập chấm ẩn.
 
 ### Phạm vi của validator
 
@@ -41,39 +41,76 @@ python run.py bench --train ../data/train --limit 20 --time 18 --timeout 25 --wo
 python run.py test        # unit test validator, CLI, regression end-to-end
 ```
 
+Lệnh trên ghi ra `runs/extended`; bản kết quả đã lưu của lần chạy 20 case là `evidence/compare-20.csv`.
+
 `--train` có thể thay bằng biến môi trường `ITH_TRAIN`; nếu bỏ cả hai, `bench` tự tìm `data/repo/train` trong project rồi `../data/train`. Chạy lại trên máy/cấu hình khác có thể cho thời gian và kết quả lệch.
 
-### Chạy 100 case (`full100`): **đã hoàn tất** (bằng chứng tách biệt với benchmark 20 case ở trên)
+### Chạy 100 case: hai lần chạy **đã hoàn tất** (tách biệt với benchmark 20 case ở trên)
 
-Lần chạy 100 case (`python run.py bench --train ../data/train --limit 100 --time 18 --timeout 25 --workers 2 --seed 0 --out runs/full100`) đã xong. Bằng chứng nằm trong thư mục `evidence/`: `summary-100.json`, `compare-100.csv` (200 dòng = 100 case × {baseline, solver}), `replay-100.json`, `candidate-smoke-3.csv`. Đây là số liệu **riêng** của 100 case, không thay thế và không trộn với bảng 20 case ở trên.
+Cả hai lần dùng cùng cấu hình `python run.py bench --train ../data/train --limit 100 --time 18 --timeout 25 --workers 2 --seed 0` (thư mục ra: `runs/full100` cho lần cũ, `runs/final100` cho lần hiện tại), 100 case train, 200 dòng CSV = 100 case × {baseline, solver}. Đây là số liệu **riêng** của 100 case, không thay thế và không trộn với bảng 20 case ở trên.
 
-**Cấu hình** (từ `summary-100.json`): Python 3.14.4, numpy 2.5.5, shapely 2.2.0, `cpu_count` = 3, `affinity` = 3, `--time 18`, `--timeout 25`, `--workers 2`, `--seed 0`.
+| Lần chạy | Solver | Bằng chứng |
+|---|---|---|
+| **Cũ** (`full100`) | Solver gốc, **trước** các bản sửa độ bền | `evidence/summary-100.json`, `compare-100.csv`, `replay-100.json` |
+| **Hiện tại** (`final100`) | Solver **sau** các bản sửa độ bền (robustness fixes) | `evidence/summary-final100.json`, `compare-final100.csv`, `replay-final100.json` |
 
-| Chỉ số (100 case) | Baseline | Solver | Ghi chú |
+**Cấu hình lần cũ** (từ `summary-100.json`): Python 3.14.4, numpy 2.5.5, shapely 2.2.0, `cpu_count` = 3, `affinity` = 3, `--time 18`, `--timeout 25`, `--workers 2`, `--seed 0`. Cấu hình và dấu SHA-256 của lần hiện tại được ghi trong `evidence/run-metadata.json`. Các tham số là `--time 18 --timeout 25 --workers 2 --seed 0`.
+
+| Chỉ số (100 case) | Baseline | Solver cũ (`full100`) | Solver hiện tại (`final100`) |
 |---|---|---|---|
-| `valid = True` | 100/100 | 100/100 | |
-| Tổng số bộ (n) | 876 | 1 567 | n TB / case: 8,76 → 15,67 (+78,9 %) |
-| Tổng WA (mm²) | 537 866 701 | 263 315 480 | −51,04 % |
-| WA trung bình / case (mm²) | ≈ 5 378 667 | ≈ 2 633 155 | |
-| Thời gian chạy TB / case | 0,1 s | 13,259 s | `wall_mean_s` |
-| Thời gian chạy lớn nhất | 0,1 s | 13,3 s | `wall_max_s` |
+| `valid = True` | 100/100 | 100/100 | 100/100 |
+| Tổng số bộ (n) | 876 | 1 567 | 1 567 |
+| n TB / case | 8,76 | 15,67 (+78,9 % so với baseline) | 15,67 (+78,9 %) |
+| Tổng WA (mm²) | 537 866 701 | 263 315 480 (−51,04 %) | 263 315 480 (−51,04 %) |
+| WA trung bình / case (mm²) | ≈ 5 378 667 | ≈ 2 633 155 | ≈ 2 633 155 |
+| Thời gian chạy TB / case (`wall_mean_s`) | 0,1 s | 13,259 s | **13,277 s** |
+| Thời gian chạy lớn nhất (`wall_max_s`) | 0,1 s | 13,3 s | **13,4 s** |
 
-So sánh từng case (`comparison`): solver có n lớn hơn baseline ở **100/100** case (`n_better` = 100) và WA nhỏ hơn ở **100/100** (`WA_better` = 100).
+So sánh từng case (`comparison` trong cả hai file tóm tắt): solver có n lớn hơn baseline ở **100/100** case (`n_better` = 100) và WA nhỏ hơn ở **100/100** (`WA_better` = 100).
 
-**Làm tròn:** `WA_mm2` trong `summary-100.json` là tổng của các giá trị `WA_mm2` **đã làm tròn theo từng dòng** trong `compare-100.csv`, không phải tổng của WA chính xác chưa làm tròn. Tổng chính xác có thể lệch nhẹ so với các số trên; mọi phần trăm ở đây được tính từ các tổng đã làm tròn đó.
+**Đối chiếu lần cũ và lần hiện tại:** so sánh `compare-100.csv` với `compare-final100.csv` cho thấy `n`, `WA_mm2` và `valid` **trùng khớp trên mọi dòng** (các tổng trong hai file tóm tắt cũng trùng nhau như bảng trên). Chỉ có thời gian chạy (`wall_s`) khác nhau nhẹ giữa hai lần (TB 13,259 s → 13,277 s; lớn nhất 13,3 s → 13,4 s), cùng mức ~13 s do `--time 18`. Nghĩa là các bản sửa độ bền không làm đổi chất lượng đo được trên 100 case train này.
 
-**Kiểm tra lại bằng validator (replay):** `replay-100.json` ghi 100 output baseline + 100 output solver (tổng **200**), `mismatches` = `[]` (**0 sai lệch**) so với các giá trị trong CSV, thời gian replay ≈ 5,4 s. Replay dùng validator của ứng viên (`submission/validator.py`), **không phải trình chấm chính thức** của ban tổ chức.
+**Làm tròn:** `WA_mm2` trong các file `summary-*.json` là tổng của các giá trị `WA_mm2` **đã làm tròn theo từng dòng** trong CSV tương ứng, không phải tổng của WA chính xác chưa làm tròn. Tổng chính xác có thể lệch nhẹ so với các số trên; mọi phần trăm ở đây được tính từ các tổng đã làm tròn đó.
 
-**Quan trọng về phiên bản solver:** 200 output của `full100` do solver **gốc** sinh ra, **trước** các bản sửa độ bền (robustness fixes). Validator của ứng viên (phiên bản sau sửa) đã replay lại cả 200 output này. Do đó kết quả 100 case phản ánh solver trước khi sửa; **chưa** chạy lại toàn bộ 100 case với solver sau khi sửa. Với bản sau sửa chỉ có smoke test 3 case (`candidate-smoke-3.csv`): `set_000000`–`set_000002`, 6 dòng đều `valid = True`, n và WA của solver trùng khớp với `compare-100.csv` ở 3 case này (n = 28, 19, 25); thời gian solver 7,0–7,3 s (tham số của smoke test không được ghi lại trong file, nên không so sánh với 13,3 s). 3 case không đủ để kết luận về 100 case.
+**Kiểm tra lại bằng validator (replay):**
+- Lần cũ: `replay-100.json` ghi 100 output baseline + 100 output solver (tổng **200**), `mismatches` = `[]` (**0 sai lệch**), thời gian replay ≈ 5,4 s. Các output này do solver **gốc** sinh ra, được replay bằng validator của ứng viên (bản sau sửa).
+- Lần hiện tại: `replay-final100.json` ghi `counts` = 100 baseline + 100 solver (tổng **200** output), `mismatches` = `[]` (**0 sai lệch**) so với `compare-final100.csv`, thời gian replay ≈ 5,3 s (`elapsed_s` = 5,277).
+- Replay dùng validator của ứng viên (`submission/validator.py`), **không phải trình chấm chính thức** của ban tổ chức; kết quả là **cục bộ**, chưa phải kết quả chính thức.
+
+**Kiểm thử:** `python run.py test` đã chạy thành công với **45 unit test** và **27 kiểm tra legacy**.
+
+**Smoke test 3 case (có trước `final100`):** `candidate-smoke-3.csv` (`set_000000`–`set_000002`, 6 dòng `valid = True`, n solver = 28, 19, 25, thời gian solver 7,0–7,3 s; tham số không ghi trong file). Nay đã được thay thế về mặt bằng chứng bởi lần chạy đầy đủ `final100`; giữ lại chỉ để lưu vết.
 
 ### Bảng bằng chứng (tóm tắt)
 
 | Bằng chứng | File | Phạm vi | Giới hạn |
 |---|---|---|---|
-| Benchmark 20 case | `runs/extended/compare.csv` | 20 case × 2 | Chỉ 20 case đầu |
-| Benchmark 100 case | `evidence/summary-100.json`, `evidence/compare-100.csv` | 100 case × 2 | Solver gốc, trước sửa độ bền; WA là tổng đã làm tròn từng dòng |
-| Replay validator | `evidence/replay-100.json` | 200 output, 0 sai lệch | Validator của đội, không phải trình chấm chính thức |
-| Smoke test ứng viên | `evidence/candidate-smoke-3.csv` | 3 case × 2 | Chỉ 3 case; không thay thế chạy lại 100 case |
+| Benchmark 20 case | `evidence/compare-20.csv` | 20 case × 2 | Chỉ 20 case đầu; CSV không ghi phiên bản solver |
+| Benchmark 100 case, lần **cũ** | `evidence/summary-100.json`, `evidence/compare-100.csv` | 100 case × 2 | Solver gốc, trước sửa độ bền; WA là tổng đã làm tròn từng dòng |
+| Replay lần **cũ** | `evidence/replay-100.json` | 200 output, 0 sai lệch | Validator của đội, không phải trình chấm chính thức |
+| Benchmark 100 case, lần **hiện tại** | `evidence/summary-final100.json`, `evidence/compare-final100.csv` | 100 case × 2 | Solver sau sửa độ bền; cấu hình máy ghi tại `evidence/run-metadata.json`; chạy cục bộ |
+| Replay lần **hiện tại** | `evidence/replay-final100.json` | 200 output, 0 sai lệch | Validator của đội, không phải trình chấm chính thức |
+| Smoke test ứng viên | `evidence/candidate-smoke-3.csv` | 3 case × 2 | Chỉ 3 case; đã được `final100` thay thế |
+
+### Công cụ kiểm chứng bằng chứng (không chạy solver)
+
+Dùng CSV của lần **hiện tại** (`compare-final100.csv`) cùng thư mục output cùng lần chạy `runs/final100` (CSV và thư mục output phải khớp nhau):
+
+```bash
+# Tổng hợp CSV -> JSON (số case, valid, tổng n, tổng WA, wall TB/max, cải thiện từng case)
+python evaluation/summarize.py evidence/compare-final100.csv -o /tmp/summary.json
+
+# Phát lại output đã lưu qua validator và đối chiếu n/WA với CSV (WA sai số tuyệt đối <= 1 mm², CSV làm tròn)
+python evaluation/replay.py --csv evidence/compare-final100.csv --train ../data/train \
+    --outputs runs/final100 --json /tmp/replay.json   # thoát 1 nếu lệch, 2 nếu lỗi đường dẫn/CSV
+
+python -m unittest tests.test_evidence_utils          # test nhỏ cho hai công cụ trên
+
+# Tổng hợp bản 20 case đi kèm trong repo (không cần runs/extended):
+python evaluation/summarize.py evidence/compare-20.csv -o /tmp/summary20.json
+```
+
+`replay.py` chỉ chạy validator (vài giây cho 100 case), không chạy solver. Output thiếu/không hợp lệ được tính n = 0, WA = L·W như `compare.py`. Không ghép `compare-100.csv` (lần cũ) với `runs/final100`: output của lần cũ (`runs/full100`) không còn trong cây hiện tại, và không có output đã lưu cho 20 case nên `replay.py` không áp dụng cho `compare-20.csv`. `replay-final100.json` là kết quả replay của `compare-final100.csv` với `runs/final100`.
 
 ## 2. Số liệu lịch sử (giữ nguyên, **chưa tái lập**)
 
@@ -92,11 +129,14 @@ Cột của `summary_all.csv`: `file, valid, failed, n, UB, pieces, cloth_mm2, u
 
 ## 3. Hạn chế và việc còn thiếu (ưu tiên)
 
-1. `full100` đã hoàn tất và 200 output đã được replay (0 sai lệch), nhưng output do solver **gốc, trước các bản sửa độ bền** sinh ra. Còn thiếu: chạy lại 100 case với solver sau sửa (hiện chỉ có smoke test 3 case) và so với `full100`.
-2. Cấu hình `full100` đã ghi (Python 3.14.4, numpy 2.5.5, shapely 2.2.0, 3 CPU); lần chạy 20 case thì CSV không ghi cấu hình máy. Số lõi ảnh hưởng thời gian, nên thời gian trên máy khác có thể lệch.
-3. Baseline đã chạy trên cả 100 case của `full100`; bảng 20 case và bảng 100 case là hai lần chạy riêng, không gộp số.
-4. Mọi kiểm tra hiện có dùng validator của đội, **không phải trình chấm chính thức**. Chưa đối chiếu với trình chấm của website cho các case dùng xoay tự do (README mô tả khác biệt).
-5. Kịch bản rollback: nếu solver mới kém hoặc lỗi, quay về bản đã có hiệu suất/hợp lệ đã đo.
+Đã hoàn thành: benchmark 100 case lần thứ hai với solver **hiện tại** (sau sửa độ bền) và so với lần cũ: n, WA, `valid` trùng khớp mọi dòng; 200 output replay 0 sai lệch; 45 unit test + 27 test legacy đạt (theo báo cáo của đội). Còn lại:
+
+1. Mọi kết quả đều **cục bộ**, dùng validator của đội, **không phải trình chấm chính thức**. Chưa đối chiếu với trình chấm của website cho các case dùng xoay tự do (README mô tả khác biệt); đây là việc còn thiếu quan trọng nhất.
+2. Cấu hình máy/thư viện chỉ được ghi cho lần cũ (Python 3.14.4, numpy 2.5.5, shapely 2.2.0, 3 CPU); `summary-final100.json` và lần chạy 20 case không ghi. Số lõi ảnh hưởng thời gian, nên thời gian trên máy khác có thể lệch.
+3. Bảng 20 case và hai bảng 100 case là các lần chạy riêng, không gộp số. Kết quả chỉ áp dụng cho tập train; chưa có số liệu trên dữ liệu ẩn của ban tổ chức.
+4. Hai lần chạy cho kết quả chất lượng giống hệt nhau, nên chưa có bằng chứng cải thiện chất lượng từ các bản sửa độ bền; bằng chứng hiện có chỉ cho thấy chúng không làm kém đi trên 100 case train.
+5. Thời gian đo ở `--time 18`; mặc định `solve` là `--time 100` chưa được benchmark đầy đủ 100 case trong tài liệu này, cần xác nhận biên an toàn dưới 120 s trước khi nộp.
+6. Kịch bản rollback: nếu solver mới kém hoặc lỗi, quay về bản đã có hiệu suất/hợp lệ đã đo.
 
 ## 4. Ngưỡng chấp nhận trước khi nộp
 
