@@ -14,9 +14,17 @@ log = logging.getLogger("pipeline")
 def run_one(inp, outdir, t_budget, extra):
     name = os.path.basename(inp)
     out = os.path.join(outdir, name)
+    if os.path.exists(out):      # stale output from an earlier run must not count as a result
+        os.remove(out)
     t0 = time.time()
-    p = subprocess.run([sys.executable, os.path.join(SUBMISSION, "solve.py"), inp, out,
-                        "--time", str(t_budget)] + extra, capture_output=True, text=True)
+    try:
+        p = subprocess.run([sys.executable, os.path.join(SUBMISSION, "solve.py"), inp, out,
+                            "--time", str(t_budget)] + extra, capture_output=True, text=True,
+                           timeout=t_budget + 20)
+    except subprocess.TimeoutExpired as e:
+        p = subprocess.CompletedProcess(e.cmd, -9, "", "timeout")
+        if os.path.exists(out):
+            os.remove(out)
     dt = time.time() - t0
     try:   # kiểm tra lại độc lập bằng validator
         res = validate(json.load(open(inp, encoding="utf-8")),
@@ -44,6 +52,9 @@ def main():
         logging.StreamHandler(), logging.FileHandler(os.path.join(args.output, "pipeline.log"), encoding="utf-8")])
     files = (sorted(glob.glob(os.path.join(args.input, "set_*.json")))[: args.limit]
              if os.path.isdir(args.input) else [args.input])
+    if not files:
+        print(f"error: no set_*.json benchmark files found at {args.input}", file=sys.stderr)
+        return 2
     rows = [run_one(f, args.output, args.time, extra) for f in files]
     with open(os.path.join(args.output, "summary.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -52,7 +63,8 @@ def main():
     tot = sum(r[1] for r in rows); ub = sum(r[2] for r in rows)
     log.info("TONG n=%d UB=%d ratio=%.3f invalid=%d/%d", tot, ub, tot / max(ub, 1),
              sum(1 for r in rows if not r[4]), len(rows))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
