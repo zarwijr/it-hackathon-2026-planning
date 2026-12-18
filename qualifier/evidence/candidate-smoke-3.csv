@@ -1,0 +1,7 @@
+file,solver,wall_s,n,WA_mm2,valid,note
+set_000000,baseline,0.1,19,4232362,True,
+set_000000,solver,7.0,28,1974007,True,
+set_000001,baseline,0.1,15,4205024,True,
+set_000001,solver,7.3,19,2926364,True,
+set_000002,baseline,0.1,13,5354647,True,
+set_000002,solver,7.3,25,1989706,True,
