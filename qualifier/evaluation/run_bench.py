@@ -17,6 +17,7 @@ from common import ROOT, SUBMISSION, default_train_dir  # noqa: E402
 from submission.validator import validate  # noqa: E402
 
 TRAIN = default_train_dir()
+TIMEOUT = 120.0   # hard per-file wall limit (s)
 
 
 def main():
@@ -32,14 +33,24 @@ def main():
         shutil.copy(fn, snap)
     solver = os.path.join(snap, os.path.basename(solver))
     files = sorted(glob.glob(os.path.join(TRAIN, "set_*.json")))[:n_files]
+    if not files:
+        print(f"error: no set_*.json benchmark files found in {TRAIN}", file=sys.stderr)
+        return 2
     rows = []
     tot_n = tot_ub = invalid = 0
     for f in files:
         name = os.path.basename(f)
         out = os.path.join(outdir, name)
+        if os.path.exists(out):      # stale output must not be validated as a fresh result
+            os.remove(out)
         t0 = time.time()
-        p = subprocess.run([sys.executable, solver, f, out] + extra,
-                           capture_output=True, text=True)
+        try:
+            p = subprocess.run([sys.executable, solver, f, out] + extra,
+                               capture_output=True, text=True, timeout=TIMEOUT)
+        except subprocess.TimeoutExpired as e:
+            p = subprocess.CompletedProcess(e.cmd, -9, "", "timeout")
+            if os.path.exists(out):
+                os.remove(out)
         dt = time.time() - t0
         inp = json.load(open(f, encoding="utf-8"))
         try:
@@ -58,9 +69,10 @@ def main():
         w = csv.writer(fh)
         w.writerow(["file", "n", "upper_bound", "n/ub", "utilization", "time_s", "valid", "first_error"])
         w.writerows(rows)
-    print(f"\nTOTAL n={tot_n}  UB={tot_ub}  ratio={tot_n/tot_ub:.4f}  invalid={invalid}/{len(files)}  "
-          f"mean_time={sum(float(r[5]) for r in rows)/len(rows):.1f}s")
+    print(f"\nTOTAL n={tot_n}  UB={tot_ub}  ratio={tot_n/max(tot_ub, 1):.4f}  invalid={invalid}/{len(files)}  "
+          f"mean_time={sum(float(r[5]) for r in rows)/max(len(rows), 1):.1f}s")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
