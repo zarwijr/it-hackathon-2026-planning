@@ -28,7 +28,7 @@ Nguồn: <https://docs.google.com/document/d/1njmnKPSuhtUYkZwaulVTtCOkXdtalkSG/e
 3. **Thời gian:** hoàn tất dưới 120 s mỗi case, mặc định solver dùng ngân sách 100 s.
 4. **Tái lập:** mọi số liệu trình bày phải sinh lại được bằng lệnh trong repo (xem mục 6).
 
-Chỉ tiêu định lượng cụ thể (ví dụ hiệu suất trung bình mục tiêu) **chưa đặt**. Benchmark chung điều kiện trên 100 case đã hoàn tất (xem mục 6 và `docs/THU_NGHIEM.md`), nên có thể đặt chỉ tiêu dựa trên số đo đó; không công bố mục tiêu mà không dựa trên số đo.
+Chỉ tiêu định lượng cụ thể (ví dụ hiệu suất trung bình mục tiêu) **chưa đặt**. Benchmark chung điều kiện trên 100 case đã hoàn tất hai lần, gồm lần với solver hiện tại đã sửa độ bền (xem mục 6 và `docs/THU_NGHIEM.md`), nên có thể đặt chỉ tiêu dựa trên số đo đó; không công bố mục tiêu mà không dựa trên số đo.
 
 ## 4. Phương pháp (theo `README.md` của repo)
 
@@ -49,23 +49,26 @@ Cơ sở học thuật: Burke, Hellier, Kendall, Whitwell, *A new bottom-left-fi
 - Chỉ vài góc xoay, chưa xoay tự do.
 - Trình kiểm tra của website khác validator của đội ở vài điểm (góc nhận diện, cạnh song song); README mô tả cách xử lý bằng nhiễu rất nhỏ (< 0,001 mm), cần đối chiếu lại trước khi nộp.
 - Dữ liệu thật của ban tổ chức có thể khác phân bố với tập train.
-- Output của `full100` do solver **gốc, trước các bản sửa độ bền** sinh ra; validator của ứng viên đã replay cả 200 output (0 sai lệch) nhưng solver sau sửa mới chỉ có smoke test 3 case, chưa chạy lại 100 case.
-- Mọi kiểm tra dùng validator của đội, **không phải trình chấm chính thức** của ban tổ chức.
+- Lần chạy 100 case **cũ** (`full100`) dùng solver gốc, trước các bản sửa độ bền; lần **hiện tại** (`final100`) dùng solver sau sửa. Hai lần cho n, WA và `valid` trùng khớp mọi dòng, nên các bản sửa chưa cho thấy cải thiện chất lượng, chỉ cho thấy không làm kém đi trên 100 case train.
+- Mọi kiểm tra là **cục bộ**, dùng validator của đội, **không phải trình chấm chính thức** của ban tổ chức; 200 output của `final100` replay 0 sai lệch cũng chỉ theo validator này.
+- Cấu hình máy và dấu SHA-256 của lần hiện tại được ghi trong `evidence/run-metadata.json`.
 - `WA` trong tóm tắt 100 case là tổng của các giá trị đã làm tròn theo từng dòng CSV, không phải tổng chính xác chưa làm tròn.
 
 ## 6. Nguồn bằng chứng (đều kiểm chứng được)
 
 | Bằng chứng | Vị trí | Mức tin cậy / giới hạn |
 |---|---|---|
-| Benchmark 100 case (`full100`), baseline vs solver | `evidence/summary-100.json`, `evidence/compare-100.csv`: 100/100 `valid` cho cả hai; n **876 → 1 567** (+78,9 %); tổng WA **537 866 701 → 263 315 480 mm²** (−51,04 %); solver có n lớn hơn và WA nhỏ hơn ở **100/100** case; thời gian solver TB **13,259 s**, lớn nhất 13,3 s (`--time 18`, 3 CPU) | Solver **gốc, trước sửa độ bền**; WA là tổng đã làm tròn từng dòng CSV; tham số `--time 18` khác mặc định 100 s |
-| Replay validator | `evidence/replay-100.json`: 200 output (100 baseline + 100 solver), **0 sai lệch** | Validator của đội (bản ứng viên), **không phải trình chấm chính thức** |
-| Smoke test ứng viên | `evidence/candidate-smoke-3.csv`: 3 case, `valid` = True, n/WA solver trùng `compare-100.csv`; thời gian 7,0–7,3 s | Chỉ 3 case; không thay thế chạy lại 100 case |
-| Benchmark 20 case | `runs/extended/compare.csv` (xem `docs/THU_NGHIEM.md`) | Lần chạy riêng, chỉ 20 case đầu; giữ phân biệt với 100 case |
+| Benchmark 100 case, lần **hiện tại** (`final100`, solver sau sửa độ bền), baseline vs solver | `evidence/summary-final100.json`, `evidence/compare-final100.csv`: 100/100 `valid` cho cả hai; n **876 → 1 567** (+78,9 %); tổng WA **537 866 701 → 263 315 480 mm²** (−51,04 %); solver có n lớn hơn và WA nhỏ hơn ở **100/100** case; thời gian solver TB **13,277 s**, lớn nhất 13,4 s (`--time 18 --timeout 25 --workers 2 --seed 0`) | Chạy cục bộ; WA là tổng đã làm tròn từng dòng CSV; `--time 18` khác mặc định 100 s; cấu hình máy ghi trong `evidence/run-metadata.json` |
+| Replay lần hiện tại | `evidence/replay-final100.json`: 200 output (100 baseline + 100 solver), **0 sai lệch** | Validator của đội, **không phải trình chấm chính thức** |
+| Benchmark 100 case, lần **cũ** (`full100`, solver gốc trước sửa độ bền) | `evidence/summary-100.json`, `evidence/compare-100.csv`: cùng n, WA, `valid` như lần hiện tại trên **mọi dòng**; solver TB **13,259 s**, lớn nhất 13,3 s (3 CPU, Python 3.14.4, numpy 2.5.5, shapely 2.2.0) | Chỉ để đối chiếu; không cộng gộp với lần hiện tại |
+| Replay lần cũ | `evidence/replay-100.json`: 200 output, **0 sai lệch** | Validator của đội (bản ứng viên) |
+| Smoke test ứng viên | `evidence/candidate-smoke-3.csv`: 3 case, `valid` = True; thời gian 7,0–7,3 s | Chỉ 3 case; đã được `final100` thay thế, giữ để lưu vết |
+| Benchmark 20 case | `evidence/compare-20.csv` (xem `docs/THU_NGHIEM.md`) | Lần chạy riêng, chỉ 20 case đầu; giữ phân biệt với 100 case |
 | Tóm tắt lịch sử 100 case train | `out/summary_all.csv`: **100 dòng khác nhau, cột `valid` = True**, hiệu suất trung bình **71,99 %**, thời gian trung bình **35,39 s** | Số **lịch sử**, không do benchmark ở trên sinh lại; mới chỉ **kiểm tra lại số học độc lập** (cộng/trung bình); chưa phải kiểm chứng hình học độc lập toàn bộ |
 | Một case gốc đã kiểm chứng | `data/train/set_000003.json` ghép `out/set_000003.json`, **n = 15** | Case thô duy nhất đã validate trực tiếp |
 | `out/web/` | Dùng ID thay thế cho website | **Không dùng để validate trực tiếp** (ID không khớp input gốc) |
 | Demo trực quan | `docs/demo.html` (sinh bằng `docs/build_demo.py`) | Chỉ minh họa + đối chiếu số đếm/diện tích; không thay validator |
-| Unit test | `evaluation/test_validator.py` | README ghi 27 test validator |
+| Unit test | `evaluation/test_validator.py` (legacy) và bộ test mới | 45 unit test + 27 kiểm tra legacy đã đạt với solver hiện tại |
 
 Mã công khai có sẵn trước hackathon (phải khai báo, xem `THUYET_TRINH.md`):
 
