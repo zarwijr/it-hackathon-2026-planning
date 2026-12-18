@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+# generated outputs of run.py (the committed out/ folder is original team output, left untouched)
+runs/
