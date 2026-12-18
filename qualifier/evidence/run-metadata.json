@@ -1,0 +1,16 @@
+{
+  "run": "final100",
+  "date": "2026-12-18",
+  "command": "python run.py bench --train ../data/train --limit 100 --time 18 --timeout 25 --workers 2 --seed 0 --out runs/final100",
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "cpu_count": 3,
+    "affinity": 3
+  },
+  "solver_sha256": "6b3b39c6595cc1c55b1fa96750c3c3a91ff8c589473ea50021b7d8f2bc6da945",
+  "validator_sha256": "27220f331c22a32a19c0a8bd4de776287ba7c50fe726f5939252bc8e448b4f4e",
+  "comparison": "All 200 rows match original full100 for n, WA_mm2 and valid. Wall times differ.",
+  "validation": "Local validator, not official organizer checker."
+}
